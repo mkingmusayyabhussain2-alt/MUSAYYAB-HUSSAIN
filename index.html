@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#090909" />
+<meta name="theme-color" content="#04121f" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -14,13 +14,13 @@
 <meta name="keywords" content="Musayyab Hussain Shah, Musayyab Hussain Shah portfolio, Musayyab Hussain Shah web developer, Musayyab Hussain portfolio, Musayyab Hussain web developer, web developer portfolio, app developer portfolio" />
 <meta name="author" content="Musayyab Hussain Shah" />
 <meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://mkingmusayyabhussain2-alt.github.io/MUSAYYAB-HUSSAIN/" />
+<link rel="canonical" href="https://musayyab-hussain-zeta.vercel.app/" />
 <!-- Open Graph -->
 <meta property="og:title" content="Musayyab Hussain | Web and App Developer" />
 <meta property="og:description" content="Musayyab Hussain is a Web and App Developer who turns ideas into fast, clean, real products — from business websites to full apps with AI built in." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://mkingmusayyabhussain2-alt.github.io/MUSAYYAB-HUSSAIN/" />
-<meta property="og:image" content="https://mkingmusayyabhussain2-alt.github.io/MUSAYYAB-HUSSAIN/assets/portrait.jpg" />
+<meta property="og:url" content="https://musayyab-hussain-zeta.vercel.app/" />
+<meta property="og:image" content="https://musayyab-hussain-zeta.vercel.app/portrait.jpg" />
 <meta property="og:image:alt" content="Portrait of Musayyab Hussain, Web and App Developer" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="Musayyab Hussain" />
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Musayyab Hussain | Web and App Developer" />
 <meta name="twitter:description" content="Musayyab Hussain is a Web and App Developer who turns ideas into fast, clean, real products — from business websites to full apps with AI built in." />
-<meta name="twitter:image" content="https://mkingmusayyabhussain2-alt.github.io/MUSAYYAB-HUSSAIN/assets/portrait.jpg" />
+<meta name="twitter:image" content="https://musayyab-hussain-zeta.vercel.app/portrait.jpg" />
 <meta name="twitter:image:alt" content="Portrait of Musayyab Hussain, Web and App Developer" />
 <!-- Structured data -->
 <script type="application/ld+json">
@@ -52,17 +52,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --bg:#090909;
-  --bg2:#0e0e0d;
-  --panel:#131311;
-  --panel2:#171715;
-  --text:#f2efeb;
-  --muted:#a09c9a;
-  --muted2:#6f6b69;
-  --accent:#e32b3c;
-  --accent-dark:#b91c2c;
-  --line:rgba(242,239,235,.13);
-  --line-soft:rgba(242,239,235,.07);
+  --bg:#04121f;
+  --bg2:#062033;
+  --panel:rgba(8,47,73,.55);
+  --panel2:rgba(12,74,110,.48);
+  --text:#eaf6fb;
+  --muted:#9fc3d4;
+  --muted2:#6b93a7;
+  --accent:#22d3ee;
+  --accent-dark:#0891b2;
+  --accent-rgb:34,211,238;
+  --line:rgba(148,210,233,.18);
+  --line-soft:rgba(148,210,233,.09);
   --wa:#25d366;
   --ease:cubic-bezier(.22,1,.36,1);
   --header-h:72px;
@@ -71,7 +72,12 @@
 html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
 body{
-  background:var(--bg);
+  background:
+    radial-gradient(1100px 520px at 85% -10%,rgba(34,211,238,.14),transparent 60%),
+    radial-gradient(900px 600px at -10% 30%,rgba(14,165,233,.12),transparent 60%),
+    radial-gradient(820px 520px at 50% 110%,rgba(8,145,178,.10),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
   color:var(--text);
   font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:16px;line-height:1.6;
@@ -93,6 +99,14 @@ body::after{
 main,footer{position:relative;z-index:2}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
 @media(max-width:600px){.wrap{width:calc(100% - 32px)}}
+
+/* ---------- watermorphism: frosted glass cards ---------- */
+.work-card,.svc,.builder,.play-card,.faq-item,.dcard,.tools-strip,.step,.memo-back,.memo-front,.quiz-opt,.surprise-box,dialog{
+  backdrop-filter:blur(14px) saturate(1.25);
+  -webkit-backdrop-filter:blur(14px) saturate(1.25);
+  border-color:rgba(148,210,233,.22);
+  box-shadow:0 18px 40px rgba(2,20,35,.35),inset 0 1px 0 rgba(255,255,255,.08);
+}
 
 /* ---------- header ---------- */
 header{
@@ -123,7 +137,7 @@ nav.main-nav + .header-actions{margin-left:0}
 }
 .motion-btn:hover{border-color:var(--accent)}
 .motion-btn .dot{width:8px;height:8px;border-radius:50%;background:var(--muted2);transition:background .25s;flex:none}
-.motion-btn[aria-pressed="true"] .dot{background:var(--accent);box-shadow:0 0 10px rgba(227,43,60,.8)}
+.motion-btn[aria-pressed="true"] .dot{background:var(--accent);box-shadow:0 0 10px rgba(var(--accent-rgb),.8)}
 .motion-btn .mstate{color:var(--accent);transition:color .25s}
 .motion-btn[aria-pressed="false"] .mstate{color:var(--muted2)}
 .hire-btn{
@@ -211,7 +225,7 @@ h1.name .red{color:var(--accent);-webkit-text-stroke:0}
 }
 .hero-photo-frame{
   position:absolute;inset:0;pointer-events:none;
-  border:1px solid rgba(227,43,60,.6);
+  border:1px solid rgba(var(--accent-rgb),.6);
   clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%);
   transform:translate(14px,14px) translateZ(-38px);
 }
@@ -482,6 +496,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
 .ad-dot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25);padding:0;flex:none;transition:transform .2s,border-color .2s}
 .ad-dot:hover{transform:scale(1.15)}
 .ad-dot[aria-pressed="true"]{border-color:#fff;transform:scale(1.18)}
+.ad-dot[data-accent="aqua"]{background:#22d3ee}
 .ad-dot[data-accent="red"]{background:#e32b3c}
 .ad-dot[data-accent="blue"]{background:#3b82f6}
 .ad-dot[data-accent="green"]{background:#10b981}
@@ -622,7 +637,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
 .quiz-opt:hover:not(:disabled){border-color:var(--accent)}
 .quiz-opt:disabled{cursor:default;opacity:.75}
 .quiz-opt.correct{border-color:#30c48d;background:rgba(48,196,141,.12);opacity:1}
-.quiz-opt.wrong{border-color:var(--accent);background:rgba(227,43,60,.10);opacity:1}
+.quiz-opt.wrong{border-color:var(--accent);background:rgba(var(--accent-rgb),.10);opacity:1}
 .quiz-feedback{min-height:26px;margin-top:16px;font-size:15px;font-weight:700;color:var(--muted)}
 .quiz-feedback b{color:var(--text)}
 .quiz-feedback .good{color:#30c48d}
@@ -672,6 +687,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
   /* accent dots: visual dot stays small, tap area is a full 44px */
   .ad-dot{width:44px;height:44px;background:transparent;border-color:transparent;position:relative}
   .ad-dot::before{content:"";position:absolute;inset:10px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
+  .ad-dot[data-accent="aqua"]::before{background:#22d3ee}
   .ad-dot[data-accent="red"]::before{background:#e32b3c}
   .ad-dot[data-accent="blue"]::before{background:#3b82f6}
   .ad-dot[data-accent="green"]::before{background:#10b981}
@@ -796,35 +812,35 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   .btn:active,.play-card,.faq-item{transition:none;transform:none}
 }
 
-/* ---------- red 3D scene: geometric hero backdrop ---------- */
+/* ---------- water scene: geometric hero backdrop, now aqua ---------- */
 .hero-geo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .geo-panel{
   position:absolute;right:-8%;top:-4%;width:54%;height:76%;
-  background:linear-gradient(155deg,rgba(227,43,60,.32),rgba(185,28,44,.10) 55%,rgba(227,43,60,0));
+  background:linear-gradient(155deg,rgba(var(--accent-rgb),.32),rgba(var(--accent-rgb),.10) 55%,rgba(var(--accent-rgb),0));
   clip-path:polygon(22% 0,100% 0,100% 100%,0 84%);
 }
 .geo-panel2{
   position:absolute;left:-10%;bottom:4%;width:42%;height:46%;
-  background:linear-gradient(35deg,rgba(227,43,60,.14),transparent 65%);
+  background:linear-gradient(35deg,rgba(var(--accent-rgb),.14),transparent 65%);
   clip-path:polygon(0 18%,78% 0,100% 100%,0 100%);
 }
 .geo-grid{
   position:absolute;left:-12%;right:-12%;bottom:-34px;height:215px;
-  background-image:linear-gradient(rgba(227,43,60,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(227,43,60,.17) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(var(--accent-rgb),.17) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--accent-rgb),.17) 1px,transparent 1px);
   background-size:46px 46px;
   transform:perspective(620px) rotateX(64deg);transform-origin:bottom center;
   -webkit-mask-image:linear-gradient(to top,#000 45%,transparent 96%);mask-image:linear-gradient(to top,#000 45%,transparent 96%);
 }
-.geo-sq{position:absolute;border:2px solid rgba(227,43,60,.55)}
+.geo-sq{position:absolute;border:2px solid rgba(var(--accent-rgb),.55)}
 .gs1{width:54px;height:54px;top:15%;left:5%;transform:rotate(18deg);animation:floaty 7s ease-in-out infinite}
-.gs2{width:30px;height:30px;bottom:27%;left:44%;border-color:rgba(227,43,60,.4);transform:rotate(-14deg);animation:floaty 9s ease-in-out infinite reverse}
+.gs2{width:30px;height:30px;bottom:27%;left:44%;border-color:rgba(var(--accent-rgb),.4);transform:rotate(-14deg);animation:floaty 9s ease-in-out infinite reverse}
 .geo-tri{
-  position:absolute;top:11%;right:37%;width:44px;height:38px;background:rgba(227,43,60,.38);
+  position:absolute;top:11%;right:37%;width:44px;height:38px;background:rgba(var(--accent-rgb),.38);
   clip-path:polygon(50% 0,100% 100%,0 100%);animation:floaty 8s ease-in-out infinite;
 }
 .geo-ring{
   position:absolute;bottom:21%;right:5%;width:74px;height:74px;border-radius:50%;
-  border:2px solid rgba(227,43,60,.35);animation:floaty 10s ease-in-out infinite;
+  border:2px solid rgba(var(--accent-rgb),.35);animation:floaty 10s ease-in-out infinite;
 }
 @keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-14px}}
 @media(max-width:700px){
@@ -832,7 +848,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   .geo-ring{width:52px;height:52px;bottom:16%}
   .geo-tri{width:34px;height:30px;top:10%;right:9%}
   .gs2{width:24px;height:24px;left:auto;right:20%;bottom:24%}
-  .geo-grid{background-image:linear-gradient(rgba(227,43,60,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(227,43,60,.22) 1px,transparent 1px)}
+  .geo-grid{background-image:linear-gradient(rgba(var(--accent-rgb),.22) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--accent-rgb),.22) 1px,transparent 1px)}
 }
 
 /* ---------- skills (editorial rows, distinct from the service cards) ---------- */
@@ -853,19 +869,19 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   .skill-row .sk-tag{display:none}
 }
 
-/* ---------- service cards: hard red offset shadow on hover (3D slab feel) ---------- */
+/* ---------- service cards: hard aqua offset shadow on hover (3D slab feel) ---------- */
 .svc{transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease)}
-.svc:hover{box-shadow:12px 14px 0 rgba(227,43,60,.15)}
+.svc:hover{box-shadow:12px 14px 0 rgba(var(--accent-rgb),.15)}
 
 /* ---------- contact: geometric deco ---------- */
 .contact-sec{position:relative;overflow:hidden}
 .contact-sec::before{
   content:"";position:absolute;top:34px;right:-30px;width:170px;height:170px;pointer-events:none;
-  border:2px solid rgba(227,43,60,.28);transform:rotate(24deg);
+  border:2px solid rgba(var(--accent-rgb),.28);transform:rotate(24deg);
 }
 .contact-sec::after{
   content:"";position:absolute;bottom:44px;left:-46px;width:120px;height:120px;pointer-events:none;
-  background:rgba(227,43,60,.10);clip-path:polygon(50% 0,100% 100%,0 100%);
+  background:rgba(var(--accent-rgb),.10);clip-path:polygon(50% 0,100% 100%,0 100%);
 }
 .contact-sec .wrap{position:relative;z-index:1}
 
@@ -898,6 +914,28 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   .hero-photo-3d{animation:none}
   .geo-grid{animation:none}
 }
+/* ---------- watermorphism: waves + bubbles (pure CSS, runs on phones too) ---------- */
+.wave-band{position:relative;height:64px;overflow:hidden;line-height:0}
+.wave-band svg{position:absolute;left:0;bottom:0;width:200%;height:64px;animation:waveSlide 9s linear infinite}
+.wave-band svg.w2{animation-duration:14s;animation-direction:reverse;opacity:.55}
+@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.bubbles{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.bubbles i{position:absolute;bottom:-40px;border-radius:50%;border:1px solid rgba(165,225,245,.55);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.5),rgba(34,211,238,.12) 60%,transparent 75%);animation:bubbleRise linear infinite;opacity:.45}
+.bubbles i:nth-child(1){left:6%;width:14px;height:14px;animation-duration:11s;animation-delay:0s}
+.bubbles i:nth-child(2){left:16%;width:9px;height:9px;animation-duration:14s;animation-delay:3s}
+.bubbles i:nth-child(3){left:26%;width:20px;height:20px;animation-duration:17s;animation-delay:6s}
+.bubbles i:nth-child(4){left:38%;width:11px;height:11px;animation-duration:12s;animation-delay:1.5s}
+.bubbles i:nth-child(5){left:48%;width:16px;height:16px;animation-duration:15s;animation-delay:8s}
+.bubbles i:nth-child(6){left:58%;width:8px;height:8px;animation-duration:10s;animation-delay:4s}
+.bubbles i:nth-child(7){left:68%;width:22px;height:22px;animation-duration:18s;animation-delay:2s}
+.bubbles i:nth-child(8){left:78%;width:12px;height:12px;animation-duration:13s;animation-delay:7s}
+.bubbles i:nth-child(9){left:88%;width:17px;height:17px;animation-duration:16s;animation-delay:5s}
+.bubbles i:nth-child(10){left:94%;width:10px;height:10px;animation-duration:12s;animation-delay:9s}
+@keyframes bubbleRise{0%{transform:translateY(0)}100%{transform:translateY(-108vh)}}
+@media(prefers-reduced-motion:reduce){
+  .wave-band svg,.bubbles i{animation:none}
+  .bubbles{display:none}
+}
 </style>
 </head>
 <body>
@@ -906,6 +944,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
 <canvas id="matrixCanvas" aria-hidden="true"></canvas>
 <div id="cursorGlow" aria-hidden="true"></div>
 <div id="sparkleLayer" aria-hidden="true"></div>
+<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
 <header>
@@ -1016,6 +1055,8 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
       </div>
     </div>
   </div>
+
+<div class="wave-band" aria-hidden="true"><svg viewBox="0 0 2880 80" preserveAspectRatio="none"><path d="M0,40 C240,70 480,10 720,40 C960,70 1200,10 1440,40 C1680,70 1920,10 2160,40 C2400,70 2640,10 2880,40 L2880,80 L0,80 Z" fill="rgba(34,211,238,.16)"/></svg><svg class="w2" viewBox="0 0 2880 80" preserveAspectRatio="none"><path d="M0,50 C240,20 480,70 720,50 C960,20 1200,70 1440,50 C1680,20 1920,70 2160,50 C2400,20 2640,70 2880,50 L2880,80 L0,80 Z" fill="rgba(14,165,233,.12)"/></svg></div>
 
   <!-- TICKER -->
   <div class="ticker" aria-hidden="true">
@@ -1429,6 +1470,8 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
     </div>
   </div>
 
+<div class="wave-band" aria-hidden="true"><svg viewBox="0 0 2880 80" preserveAspectRatio="none"><path d="M0,40 C240,70 480,10 720,40 C960,70 1200,10 1440,40 C1680,70 1920,10 2160,40 C2400,70 2640,10 2880,40 L2880,80 L0,80 Z" fill="rgba(34,211,238,.16)"/></svg><svg class="w2" viewBox="0 0 2880 80" preserveAspectRatio="none"><path d="M0,50 C240,20 480,70 720,50 C960,20 1200,70 1440,50 C1680,20 1920,70 2160,50 C2400,20 2640,70 2880,50 L2880,80 L0,80 Z" fill="rgba(14,165,233,.12)"/></svg></div>
+
   <!-- CONTACT -->
   <section id="contact" class="contact-sec">
     <div class="wrap">
@@ -1514,7 +1557,8 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
 
 <div class="accent-dock" role="group" aria-label="Accent colour">
   <span class="ad-label">Accent</span>
-  <button class="ad-dot" type="button" data-accent="red" aria-pressed="true" aria-label="Red accent"></button>
+  <button class="ad-dot" type="button" data-accent="aqua" aria-pressed="true" aria-label="Aqua accent"></button>
+  <button class="ad-dot" type="button" data-accent="red" aria-pressed="false" aria-label="Red accent"></button>
   <button class="ad-dot" type="button" data-accent="blue" aria-pressed="false" aria-label="Blue accent"></button>
   <button class="ad-dot" type="button" data-accent="green" aria-pressed="false" aria-label="Green accent"></button>
   <button class="ad-dot" type="button" data-accent="purple" aria-pressed="false" aria-label="Purple accent"></button>
@@ -1772,7 +1816,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   var running = false, rafId = null, particles = [];
   var mouse = {x: -9999, y: -9999};
   var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
-  var accentRGB = "227,43,60"; /* updated by the accent colour switcher */
+  var accentRGB = "34,211,238"; /* updated by the accent colour switcher */
 
   function setMotionUI(on){
     motionBtn.setAttribute("aria-pressed", on ? "true" : "false");
@@ -1987,6 +2031,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
 
   /* ---------- accent colour switcher (in-session only, nothing stored) ---------- */
   var ACCENTS = {
+    aqua:   {css:"#22d3ee", dark:"#0891b2", rgb:"34,211,238"},
     red:    {css:"#e32b3c", dark:"#b91c2c", rgb:"227,43,60"},
     blue:   {css:"#3b82f6", dark:"#2563eb", rgb:"59,130,246"},
     green:  {css:"#10b981", dark:"#059669", rgb:"16,185,129"},
@@ -1999,6 +2044,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
       if (!preset) return;
       document.documentElement.style.setProperty("--accent", preset.css);
       document.documentElement.style.setProperty("--accent-dark", preset.dark);
+      document.documentElement.style.setProperty("--accent-rgb", preset.rgb);
       accentRGB = preset.rgb;
       adDots.forEach(function(d){ d.setAttribute("aria-pressed", d === dot ? "true" : "false"); });
     });
