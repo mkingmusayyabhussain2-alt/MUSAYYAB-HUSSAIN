@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://musayyab-hussain-zeta.vercel.app/sitemap.xml
