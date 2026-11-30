@@ -963,10 +963,63 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
 @media(prefers-reduced-motion:reduce){
   .aurora .ab{animation:none}
 }
+
+/* ---------- nature background scene: sky, sun, rainbow, clouds, birds, butterflies, petals, mountains, hills, flowers ---------- */
+.nature{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.nature .n-sky{position:absolute;inset:0;background:linear-gradient(180deg,rgba(191,90,242,.12) 0%,rgba(255,45,149,.07) 14%,rgba(0,240,255,.06) 26%,transparent 46%)}
+.nature .n-sun{position:absolute;top:5vh;right:6vw;width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#fff7cc 0%,#ffd60a 34%,#ff9500 58%,rgba(255,149,0,0) 72%);
+  box-shadow:0 0 60px 24px rgba(255,214,10,.28),0 0 140px 60px rgba(255,149,0,.16);opacity:.9}
+.nature .n-rainbow{position:absolute;top:1vh;left:50%;transform:translateX(-50%);width:min(760px,96vw);height:auto;opacity:.55}
+.nature .n-cloud{position:absolute;height:26px;border-radius:999px;background:rgba(255,255,255,.14);filter:blur(6px)}
+.nature .n-cloud::before,.nature .n-cloud::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.nature .n-cloud.c1{top:12vh;left:8vw;width:150px;animation:cloudDrift 70s ease-in-out infinite alternate}
+.nature .n-cloud.c1::before{width:64px;height:64px;top:-30px;left:22px}
+.nature .n-cloud.c1::after{width:44px;height:44px;top:-20px;right:20px}
+.nature .n-cloud.c2{top:22vh;right:16vw;width:110px;animation:cloudDrift 85s ease-in-out infinite alternate-reverse}
+.nature .n-cloud.c2::before{width:48px;height:48px;top:-22px;left:18px}
+.nature .n-cloud.c2::after{width:34px;height:34px;top:-14px;right:16px}
+.nature .n-cloud.c3{top:7vh;left:36vw;width:90px;animation:cloudDrift 95s ease-in-out infinite alternate}
+.nature .n-cloud.c3::before{width:40px;height:40px;top:-18px;left:14px}
+.nature .n-cloud.c3::after{width:28px;height:28px;top:-11px;right:12px}
+@keyframes cloudDrift{from{transform:translateX(-3vw)}to{transform:translateX(4vw)}}
+.nature .n-bird{position:absolute;color:rgba(245,241,230,.75)}
+.nature .n-bird svg{display:block}
+.nature .n-bird.b1{top:16vh;left:12vw;animation:birdFly 55s linear infinite}
+.nature .n-bird.b2{top:27vh;left:30vw;animation:birdFly 70s linear infinite;animation-delay:-30s}
+.nature .n-bird.b3{top:10vh;left:52vw;animation:birdFly 48s linear infinite;animation-delay:-18s}
+@keyframes birdFly{0%{transform:translateX(-8vw) translateY(0)}25%{transform:translateX(20vw) translateY(-2vh)}50%{transform:translateX(48vw) translateY(1vh)}75%{transform:translateX(76vw) translateY(-2vh)}100%{transform:translateX(108vw) translateY(0)}}
+.nature .n-fly{position:absolute;width:26px;height:22px;animation:butterFly 9s ease-in-out infinite alternate}
+.nature .n-fly svg{display:block;width:100%;height:100%}
+.nature .n-fly.f1{top:36vh;left:16vw;animation-duration:8s}
+.nature .n-fly.f2{top:60vh;right:14vw;animation-duration:11s;animation-delay:-4s}
+.nature .n-fly.f3{top:46vh;left:64vw;animation-duration:10s;animation-delay:-6s}
+@keyframes butterFly{0%{transform:translate(0,0) rotate(-6deg)}30%{transform:translate(14px,-18px) rotate(8deg)}60%{transform:translate(-10px,-30px) rotate(-10deg)}100%{transform:translate(8px,-8px) rotate(6deg)}}
+.nature .n-petal{position:absolute;width:14px;height:11px;border-radius:80% 0 80% 0;opacity:.55;animation:petalFall 26s linear infinite}
+.nature .n-petal.p1{left:6vw;top:18vh;background:#ff2d95;animation-delay:-4s}
+.nature .n-petal.p2{left:22vw;top:44vh;background:#ffd60a;animation-duration:32s;animation-delay:-14s}
+.nature .n-petal.p3{left:44vw;top:26vh;background:#ff9500;animation-duration:22s;animation-delay:-8s}
+.nature .n-petal.p4{left:58vw;top:62vh;background:#bf5af2;animation-duration:30s;animation-delay:-20s}
+.nature .n-petal.p5{left:78vw;top:34vh;background:#34c759;animation-duration:24s;animation-delay:-11s}
+.nature .n-petal.p6{left:88vw;top:56vh;background:#00f0ff;animation-duration:28s;animation-delay:-2s}
+@keyframes petalFall{0%{transform:translateY(-8vh) rotate(0deg)}50%{transform:translateY(46vh) rotate(220deg) translateX(2vw)}100%{transform:translateY(100vh) rotate(420deg) translateX(-1vw)}}
+.nature .n-hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:200px;opacity:.92}
+/* NATURE-PERF: nature scene is static on phones — no drift/fall/flutter animation */
+@media(max-width:768px){
+  .nature .n-cloud,.nature .n-bird,.nature .n-fly,.nature .n-petal{animation:none}
+  .nature .n-hills{height:130px}
+  .nature .n-sun{width:74px;height:74px;top:4vh;right:5vw}
+  .nature .n-rainbow{opacity:.4}
+}
+.motion-off .nature .n-cloud,.motion-off .nature .n-bird,.motion-off .nature .n-fly,.motion-off .nature .n-petal{animation:none}
+@media(prefers-reduced-motion:reduce){
+  .nature .n-cloud,.nature .n-bird,.nature .n-fly,.nature .n-petal{animation:none}
+}
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><span class="ab ab-red"></span><span class="ab ab-orange"></span><span class="ab ab-yellow"></span><span class="ab ab-green"></span><span class="ab ab-cyan"></span><span class="ab ab-blue"></span><span class="ab ab-violet"></span><span class="ab ab-magenta"></span></div>
+<div class="nature" aria-hidden="true"><span class="n-sky"></span><span class="n-sun"></span><svg class="n-rainbow" viewBox="0 0 400 200" aria-hidden="true"><defs><linearGradient id="rbw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3b30"/><stop offset=".2" stop-color="#ff9500"/><stop offset=".4" stop-color="#ffd60a"/><stop offset=".55" stop-color="#34c759"/><stop offset=".7" stop-color="#00f0ff"/><stop offset=".85" stop-color="#0a84ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><path d="M20 200 A180 180 0 0 1 380 200" fill="none" stroke="url(#rbw)" stroke-width="10" opacity=".5"/><path d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke="url(#rbw)" stroke-width="6" opacity=".35"/></svg><span class="n-cloud c1"></span><span class="n-cloud c2"></span><span class="n-cloud c3"></span><span class="n-bird b1"><svg viewBox="0 0 28 10" width="28" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 8 Q7 1 14 7 Q21 1 27 8"/></svg></span><span class="n-bird b2"><svg viewBox="0 0 28 10" width="28" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 8 Q7 1 14 7 Q21 1 27 8"/></svg></span><span class="n-bird b3"><svg viewBox="0 0 28 10" width="28" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 8 Q7 1 14 7 Q21 1 27 8"/></svg></span><span class="n-fly f1"><svg viewBox="0 0 26 22" aria-hidden="true"><ellipse cx="8" cy="7" rx="6" ry="5" fill="#ff2d95" transform="rotate(-25 8 7)"/><ellipse cx="18" cy="7" rx="6" ry="5" fill="#ff9500" transform="rotate(25 18 7)"/><ellipse cx="8.5" cy="15" rx="4.5" ry="3.5" fill="#bf5af2" transform="rotate(-15 8.5 15)"/><ellipse cx="17.5" cy="15" rx="4.5" ry="3.5" fill="#00f0ff" transform="rotate(15 17.5 15)"/><ellipse cx="13" cy="11" rx="1.4" ry="6" fill="#0a0a0a"/></svg></span><span class="n-fly f2"><svg viewBox="0 0 26 22" aria-hidden="true"><ellipse cx="8" cy="7" rx="6" ry="5" fill="#00f0ff" transform="rotate(-25 8 7)"/><ellipse cx="18" cy="7" rx="6" ry="5" fill="#bf5af2" transform="rotate(25 18 7)"/><ellipse cx="8.5" cy="15" rx="4.5" ry="3.5" fill="#34c759" transform="rotate(-15 8.5 15)"/><ellipse cx="17.5" cy="15" rx="4.5" ry="3.5" fill="#ffd60a" transform="rotate(15 17.5 15)"/><ellipse cx="13" cy="11" rx="1.4" ry="6" fill="#0a0a0a"/></svg></span><span class="n-fly f3"><svg viewBox="0 0 26 22" aria-hidden="true"><ellipse cx="8" cy="7" rx="6" ry="5" fill="#ffd60a" transform="rotate(-25 8 7)"/><ellipse cx="18" cy="7" rx="6" ry="5" fill="#34c759" transform="rotate(25 18 7)"/><ellipse cx="8.5" cy="15" rx="4.5" ry="3.5" fill="#ff3b30" transform="rotate(-15 8.5 15)"/><ellipse cx="17.5" cy="15" rx="4.5" ry="3.5" fill="#ff9500" transform="rotate(15 17.5 15)"/><ellipse cx="13" cy="11" rx="1.4" ry="6" fill="#0a0a0a"/></svg></span><span class="n-petal p1"></span><span class="n-petal p2"></span><span class="n-petal p3"></span><span class="n-petal p4"></span><span class="n-petal p5"></span><span class="n-petal p6"></span><svg class="n-hills" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 120 L180 30 L320 110 L470 20 L640 120 L820 45 L980 115 L1150 25 L1300 105 L1440 60 L1440 220 L0 220 Z" fill="#0e2a24" opacity=".85"/><path d="M0 160 L220 90 L420 155 L700 80 L950 160 L1200 95 L1440 150 L1440 220 L0 220 Z" fill="#123626" opacity=".9"/><path d="M0 185 Q240 140 480 175 T960 170 T1440 178 L1440 220 L0 220 Z" fill="#0f3d24"/><g transform="translate(120,178)"><circle cx="0" cy="-8" r="4" fill="#ff2d95"/><circle cx="7" cy="-3" r="4" fill="#ff2d95"/><circle cx="-7" cy="-3" r="4" fill="#ff2d95"/><circle cx="4" cy="4" r="4" fill="#ff2d95"/><circle cx="-4" cy="4" r="4" fill="#ff2d95"/><circle cx="0" cy="-2" r="3.5" fill="#ffd60a"/><line x1="0" y1="6" x2="0" y2="16" stroke="#2f9e44" stroke-width="2"/></g><g transform="translate(300,168)"><circle cx="0" cy="-8" r="4" fill="#ffd60a"/><circle cx="7" cy="-3" r="4" fill="#ffd60a"/><circle cx="-7" cy="-3" r="4" fill="#ffd60a"/><circle cx="4" cy="4" r="4" fill="#ffd60a"/><circle cx="-4" cy="4" r="4" fill="#ffd60a"/><circle cx="0" cy="-2" r="3.5" fill="#ff3b30"/><line x1="0" y1="6" x2="0" y2="16" stroke="#2f9e44" stroke-width="2"/></g><g transform="translate(560,180)"><circle cx="0" cy="-8" r="4" fill="#00f0ff"/><circle cx="7" cy="-3" r="4" fill="#00f0ff"/><circle cx="-7" cy="-3" r="4" fill="#00f0ff"/><circle cx="4" cy="4" r="4" fill="#00f0ff"/><circle cx="-4" cy="4" r="4" fill="#00f0ff"/><circle cx="0" cy="-2" r="3.5" fill="#ff9500"/><line x1="0" y1="6" x2="0" y2="16" stroke="#2f9e44" stroke-width="2"/></g><g transform="translate(820,170)"><circle cx="0" cy="-8" r="4" fill="#ff9500"/><circle cx="7" cy="-3" r="4" fill="#ff9500"/><circle cx="-7" cy="-3" r="4" fill="#ff9500"/><circle cx="4" cy="4" r="4" fill="#ff9500"/><circle cx="-4" cy="4" r="4" fill="#ff9500"/><circle cx="0" cy="-2" r="3.5" fill="#bf5af2"/><line x1="0" y1="6" x2="0" y2="16" stroke="#2f9e44" stroke-width="2"/></g><g transform="translate(1080,182)"><circle cx="0" cy="-8" r="4" fill="#bf5af2"/><circle cx="7" cy="-3" r="4" fill="#bf5af2"/><circle cx="-7" cy="-3" r="4" fill="#bf5af2"/><circle cx="4" cy="4" r="4" fill="#bf5af2"/><circle cx="-4" cy="4" r="4" fill="#bf5af2"/><circle cx="0" cy="-2" r="3.5" fill="#34c759"/><line x1="0" y1="6" x2="0" y2="16" stroke="#2f9e44" stroke-width="2"/></g><g transform="translate(1300,172)"><circle cx="0" cy="-8" r="4" fill="#ff3b30"/><circle cx="7" cy="-3" r="4" fill="#ff3b30"/><circle cx="-7" cy="-3" r="4" fill="#ff3b30"/><circle cx="4" cy="4" r="4" fill="#ff3b30"/><circle cx="-4" cy="4" r="4" fill="#ff3b30"/><circle cx="0" cy="-2" r="3.5" fill="#00f0ff"/><line x1="0" y1="6" x2="0" y2="16" stroke="#2f9e44" stroke-width="2"/></g></svg></div>
 <div id="progress" aria-hidden="true"></div>
 <canvas id="matrixCanvas" aria-hidden="true"></canvas>
 <div id="cursorGlow" aria-hidden="true"></div>
