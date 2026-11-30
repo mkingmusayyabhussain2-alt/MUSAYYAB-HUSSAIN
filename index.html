@@ -1039,6 +1039,16 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   .nature .n-cloud,.nature .n-bird,.nature .n-fly,.nature .n-petal{animation:none}
 }
 </style>
+<style>
+/* ---------- privacy protection: no select / no copy (except .allow-copy) ---------- */
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}
+.allow-copy,.allow-copy *{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}
+img{-webkit-user-drag:none;user-drag:none}
+#privacyVeil{position:fixed;inset:0;z-index:99999;background:#07070c;display:none;pointer-events:none}
+#privacyVeil.on{display:block}
+@media print{body{display:none!important}}
+</style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><span class="ab ab-red"></span><span class="ab ab-orange"></span><span class="ab ab-yellow"></span><span class="ab ab-green"></span><span class="ab ab-cyan"></span><span class="ab ab-blue"></span><span class="ab ab-violet"></span><span class="ab ab-magenta"></span></div>
@@ -1563,7 +1573,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
         </details>
         <details class="faq-item">
           <summary>How can I contact you?</summary>
-          <div class="faq-a"><p>The fastest way is WhatsApp — tap any WhatsApp button on this page, or message me on <strong>+92 321 7091669</strong>. You can also email me at <strong>maba.net.56z@gmail.com</strong> using the buttons in the <a href="#contact">Contact section</a>. I reply personally.</p></div>
+          <div class="faq-a"><p>The fastest way is WhatsApp — tap any WhatsApp button on this page, or message me on <strong class="allow-copy">+92 321 7091669</strong>. You can also email me at <strong class="allow-copy">maba.net.56z@gmail.com</strong> using the buttons in the <a href="#contact">Contact section</a>. I reply personally.</p></div>
         </details>
         <details class="faq-item">
           <summary>Do you build mobile apps too?</summary>
@@ -1630,17 +1640,17 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
         <div class="direct-cards reveal">
           <a class="dcard" href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20%2F%20app.">
             <span class="lab"><svg viewBox="0 0 24 24" fill="#25d366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>WhatsApp — tap to chat</span>
-            <div class="val">+92 321 7091669</div>
+            <div class="val allow-copy">+92 321 7091669</div>
             <div class="go">Start Chat &#8599;</div>
           </a>
           <a class="dcard" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=maba.net.56z@gmail.com&amp;su=Project%20Inquiry%20for%20Musayyab%20Hussain">
             <span class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email — tap to write</span>
-            <div class="val">maba.net.56z@gmail.com</div>
+            <div class="val allow-copy">maba.net.56z@gmail.com</div>
             <div class="go">Write Email &#8599;</div>
           </a>
           <div class="copy-row">
-            <button class="copy-btn" type="button" id="copyWa" data-copy="03217091669">Copy WhatsApp Number</button>
-            <button class="copy-btn" type="button" id="copyMail" data-copy="maba.net.56z@gmail.com">Copy Email Address</button>
+            <button class="copy-btn allow-copy" type="button" id="copyWa" data-copy="03217091669">Copy WhatsApp Number</button>
+            <button class="copy-btn allow-copy" type="button" id="copyMail" data-copy="maba.net.56z@gmail.com">Copy Email Address</button>
           </div>
         </div>
       </div>
@@ -2389,8 +2399,8 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
         case "contact":
         case "hire":
           tPrint("Fastest way to reach Musayyab:");
-          tPrint("&nbsp; WhatsApp: <a href=\"" + WA_LINK + "\">+92 321 7091669 — tap to chat</a>");
-          tPrint("&nbsp; Email: <a href=\"" + MAIL_LINK + "\">maba.net.56z@gmail.com — tap to write</a>");
+          tPrint("&nbsp; WhatsApp: <a class=\"allow-copy\" href=\"" + WA_LINK + "\">+92 321 7091669 — tap to chat</a>");
+          tPrint("&nbsp; Email: <a class=\"allow-copy\" href=\"" + MAIL_LINK + "\">maba.net.56z@gmail.com — tap to write</a>");
           break;
         case "joke":
           tPrint(tEsc(tJoke()));
@@ -2762,6 +2772,49 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
     }
   }
     }
+})();
+</script>
+<script>
+/* ---------- privacy protection ---------- */
+(function(){
+  function insideAllow(el){return !!(el&&el.closest&&el.closest(".allow-copy"));}
+  function inField(el){return !!(el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.tagName==="SELECT"||el.isContentEditable));}
+  function fromAllowOrField(e){
+    var t=e.target;
+    if(insideAllow(t))return true;
+    if(inField(t))return true;
+    var sel=window.getSelection&&window.getSelection();
+    if(sel&&sel.anchorNode){var an=sel.anchorNode;if(an.nodeType===3)an=an.parentElement;if(an&&insideAllow(an))return true;}
+    if(document.activeElement&&inField(document.activeElement))return true;
+    return false;
+  }
+  document.addEventListener("contextmenu",function(e){e.preventDefault();},true);
+  document.addEventListener("copy",function(e){if(!fromAllowOrField(e))e.preventDefault();},true);
+  document.addEventListener("cut",function(e){if(!fromAllowOrField(e))e.preventDefault();},true);
+  document.addEventListener("dragstart",function(e){if(!fromAllowOrField(e))e.preventDefault();},true);
+  document.addEventListener("selectstart",function(e){if(!fromAllowOrField(e))e.preventDefault();},true);
+  var veil=document.createElement("div");
+  veil.id="privacyVeil";veil.setAttribute("aria-hidden","true");
+  document.body.appendChild(veil);
+  var veilTimer=null;
+  function showVeil(){veil.classList.add("on");}
+  function hideVeil(){veil.classList.remove("on");}
+  function blankBriefly(){showVeil();if(veilTimer)clearTimeout(veilTimer);veilTimer=setTimeout(hideVeil,1000);}
+  document.addEventListener("keydown",function(e){
+    if(e.key==="PrintScreen"){e.preventDefault();blankBriefly();return;}
+    if(fromAllowOrField(e))return;
+    var k=(e.key||"").toLowerCase();
+    var mod=e.ctrlKey||e.metaKey;
+    if(mod&&(k==="c"||k==="x"||k==="u"||k==="s"||k==="p"))e.preventDefault();
+    if(e.key==="F12")e.preventDefault();
+  });
+  window.addEventListener("blur",showVeil);
+  window.addEventListener("focus",hideVeil);
+  window.addEventListener("pageshow",hideVeil);
+  document.addEventListener("pointerdown",hideVeil);
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden)showVeil();else hideVeil();
+  });
 })();
 </script>
 </body>
