@@ -524,6 +524,29 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
 
 /* ---------- playground ---------- */
 .play-card{border:1px solid var(--line);background:var(--panel);padding:clamp(20px,3.4vw,34px)}
+/* ---------- live weather card ---------- */
+.wx-card{margin-top:0}
+.wx-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.wx-title{font-family:"Anton",sans-serif;font-size:clamp(24px,3.4vw,34px);line-height:1.05;text-transform:uppercase}
+.wx-title span{background:linear-gradient(90deg,#ff3b30,#ff9500,#ffd60a,#34c759,#00f0ff,#0a84ff,#bf5af2,#ff2d95);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wx-live{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.wx-live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34c759;margin-right:6px}
+.wx-greet{color:var(--muted);font-size:14px;margin-top:6px}
+.wx-main{display:flex;gap:clamp(14px,3vw,30px);align-items:center;flex-wrap:wrap;margin-top:16px}
+.wx-icon{font-size:clamp(46px,7vw,66px);line-height:1}
+.wx-temp{font-family:"Anton",sans-serif;font-size:clamp(52px,9vw,84px);line-height:1}
+.wx-temp small{font-size:.42em;color:var(--muted)}
+.wx-cond{font-size:clamp(15px,1.8vw,18px);font-weight:700;margin-top:4px}
+.wx-loc{font-size:13px;color:var(--muted);margin-top:2px}
+.wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:20px}
+.wx-stat{border:1px solid var(--line-soft);background:var(--bg2);padding:12px 14px}
+.wx-stat span{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.wx-stat b{display:block;font-family:"Anton",sans-serif;font-size:21px;font-weight:400;margin-top:4px}
+.wx-stat:nth-child(1) b{color:#ffd60a}
+.wx-stat:nth-child(2) b{color:#00f0ff}
+.wx-stat:nth-child(3) b{color:#34c759}
+.wx-stat:nth-child(4) b{color:#ff2d95}
+.wx-foot{margin-top:16px;font-size:12px;color:var(--muted)}
 .play-hud{display:flex;align-items:center;gap:clamp(18px,4vw,40px);flex-wrap:wrap}
 .hud-item{display:flex;flex-direction:column}
 .hud-lab{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
@@ -1429,6 +1452,29 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
         <span class="sec-index">/ 09</span>
         <h2 class="sec-title">The<br/><span class="outline">Playground</span></h2>
         <p class="sec-note">Every developer ships bugs. Squashing them fast is the fun part — try it yourself.</p>
+      </div>
+
+      <div class="play-card wx-card reveal" id="wxCard">
+        <div class="wx-head">
+          <h3 class="wx-title">Live <span>Weather</span></h3>
+          <span class="wx-live"><i></i>Live &middot; <span id="wxClock">--:--:--</span></span>
+        </div>
+        <p class="wx-greet" id="wxGreet">Good evening</p>
+        <div class="wx-main">
+          <span class="wx-icon" id="wxIcon" aria-hidden="true">&#9925;</span>
+          <div>
+            <div class="wx-temp"><span id="wxTemp">--</span><small>&deg;C</small></div>
+            <div class="wx-cond" id="wxCond">Checking the sky&hellip;</div>
+            <div class="wx-loc" id="wxLoc">Okara, Pakistan</div>
+          </div>
+        </div>
+        <div class="wx-grid">
+          <div class="wx-stat"><span>Feels like</span><b id="wxFeels">--&deg;C</b></div>
+          <div class="wx-stat"><span>Humidity</span><b id="wxHum">--%</b></div>
+          <div class="wx-stat"><span>Wind</span><b id="wxWind">-- km/h</b></div>
+          <div class="wx-stat"><span>Direction</span><b id="wxDir">--</b></div>
+        </div>
+        <p class="wx-foot" id="wxUpdated">Loading live weather&hellip;</p>
       </div>
 
       <div class="play-card reveal">
@@ -2590,6 +2636,79 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
     memoDeal();
   }
   lazyInit(document.getElementById("playground"), initMemory);
+
+  /* ---------- Live Weather (Open-Meteo, free, no key) ---------- */
+  (function(){
+    var card = document.getElementById("wxCard");
+    if (!card) return;
+    var iconEl = document.getElementById("wxIcon"),
+        tempEl = document.getElementById("wxTemp"),
+        condEl = document.getElementById("wxCond"),
+        locEl = document.getElementById("wxLoc"),
+        feelsEl = document.getElementById("wxFeels"),
+        humEl = document.getElementById("wxHum"),
+        windEl = document.getElementById("wxWind"),
+        dirEl = document.getElementById("wxDir"),
+        updEl = document.getElementById("wxUpdated"),
+        clockEl = document.getElementById("wxClock"),
+        greetEl = document.getElementById("wxGreet");
+    var WMO = {
+      0:["Clear sky","☀️"],1:["Mostly clear","🌤️"],2:["Partly cloudy","⛅"],3:["Overcast","☁️"],
+      45:["Foggy","🌫️"],48:["Foggy","🌫️"],
+      51:["Light drizzle","🌧️"],53:["Drizzle","🌧️"],55:["Drizzle","🌧️"],
+      56:["Freezing drizzle","🌧️"],57:["Freezing drizzle","🌧️"],
+      61:["Light rain","🌧️"],63:["Rain","🌧️"],65:["Heavy rain","🌧️"],
+      66:["Freezing rain","🌧️"],67:["Freezing rain","🌧️"],
+      71:["Light snow","❄️"],73:["Snow","❄️"],75:["Heavy snow","❄️"],77:["Snow grains","❄️"],
+      80:["Light showers","🌦️"],81:["Showers","🌦️"],82:["Heavy showers","🌦️"],
+      85:["Snow showers","🌨️"],86:["Snow showers","🌨️"],
+      95:["Thunderstorm","⛈️"],96:["Thunderstorm","⛈️"],99:["Thunderstorm","⛈️"]
+    };
+    var DIRS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+    var lastLat = 30.8081, lastLon = 73.4458, lastLabel = "Okara, Pakistan";
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    function tickClock(){
+      var d = new Date(), hr = d.getHours();
+      if (clockEl) clockEl.textContent = pad(hr) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      if (greetEl) greetEl.textContent = (hr >= 5 && hr < 12) ? "Good morning" : (hr >= 12 && hr < 17) ? "Good afternoon" : "Good evening";
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+    function windDir(deg){ return DIRS[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16]; }
+    function fetchWx(lat, lon, label){
+      lastLat = lat; lastLon = lon; lastLabel = label;
+      if (!window.fetch) { if (updEl) updEl.textContent = "Weather abhi nahi mil raha — dobara try ho raha hai"; return; }
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m&timezone=auto";
+      fetch(url).then(function(r){ if (!r.ok) throw new Error("bad status"); return r.json(); }).then(function(d){
+        var c = d && d.current; if (!c) throw new Error("no data");
+        var w = WMO[c.weather_code] || ["—","⛅"];
+        if (iconEl) iconEl.textContent = w[1];
+        if (tempEl) tempEl.textContent = Math.round(c.temperature_2m);
+        if (condEl) condEl.textContent = w[0];
+        if (locEl) locEl.textContent = label;
+        if (feelsEl) feelsEl.textContent = Math.round(c.apparent_temperature) + "°C";
+        if (humEl) humEl.textContent = Math.round(c.relative_humidity_2m) + "%";
+        if (windEl) windEl.textContent = Math.round(c.wind_speed_10m) + " km/h";
+        if (dirEl) dirEl.textContent = windDir(c.wind_direction_10m);
+        if (updEl) { var t = new Date(); updEl.textContent = "Updated " + pad(t.getHours()) + ":" + pad(t.getMinutes()) + " · Open-Meteo · " + label; }
+      }).catch(function(){
+        if (updEl) updEl.textContent = "Weather abhi nahi mil raha — dobara try ho raha hai";
+      });
+    }
+    function loadWx(){
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(pos){
+          fetchWx(pos.coords.latitude, pos.coords.longitude, "Your Location");
+        }, function(){
+          fetchWx(30.8081, 73.4458, "Okara, Pakistan");
+        }, {timeout: 8000, maximumAge: 600000});
+      } else {
+        fetchWx(30.8081, 73.4458, "Okara, Pakistan");
+      }
+    }
+    loadWx();
+    setInterval(function(){ fetchWx(lastLat, lastLon, lastLabel); }, 15 * 60 * 1000);
+  })();
 
 /* ---------- RAINBOW touch pulse: rainbow ring on tap (on-demand canvas, idle = no loop) ---------- */
   if (!reduced) {
