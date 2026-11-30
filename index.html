@@ -547,6 +547,19 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
 .wx-stat:nth-child(3) b{color:#34c759}
 .wx-stat:nth-child(4) b{color:#ff2d95}
 .wx-foot{margin-top:16px;font-size:12px;color:var(--muted)}
+/* ---------- fresh rotating card (new item every 30 min, client-side) ---------- */
+.fresh-card{margin-top:20px}
+.fresh-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.fresh-title{font-family:"Anton",sans-serif;font-size:clamp(24px,3.4vw,34px);line-height:1.05;text-transform:uppercase}
+.fresh-title span{background:linear-gradient(90deg,#ff3b30,#ff9500,#ffd60a,#34c759,#00f0ff,#0a84ff,#bf5af2,#ff2d95);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fresh-tag{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.fresh-tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff9500;margin-right:6px}
+.fresh-kind{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-top:14px}
+.fresh-kind.c-fact{color:#00f0ff}
+.fresh-kind.c-joke{color:#ff2d95}
+.fresh-kind.c-tip{color:#34c759}
+.fresh-text{font-size:clamp(16px,2vw,19px);font-weight:600;line-height:1.55;margin-top:8px}
+.fresh-foot{margin-top:16px;font-size:12px;color:var(--muted)}
 .play-hud{display:flex;align-items:center;gap:clamp(18px,4vw,40px);flex-wrap:wrap}
 .hud-item{display:flex;flex-direction:column}
 .hud-lab{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
@@ -1485,6 +1498,16 @@ img{-webkit-user-drag:none;user-drag:none}
           <div class="wx-stat"><span>Direction</span><b id="wxDir">--</b></div>
         </div>
         <p class="wx-foot" id="wxUpdated">Loading live weather&hellip;</p>
+      </div>
+
+      <div class="play-card fresh-card reveal" id="freshCard">
+        <div class="fresh-head">
+          <h3 class="fresh-title">Fresh <span>Every 30 Min</span></h3>
+          <span class="fresh-tag"><i></i>Auto-updates</span>
+        </div>
+        <p class="fresh-kind c-tip" id="freshKind">Dev Tip</p>
+        <p class="fresh-text" id="freshText">Loading something fresh&hellip;</p>
+        <p class="fresh-foot">Next update in <b id="freshNext">30:00</b> &middot; changes on its own, no reload needed</p>
       </div>
 
       <div class="play-card reveal">
@@ -2718,6 +2741,83 @@ img{-webkit-user-drag:none;user-drag:none}
     }
     loadWx();
     setInterval(function(){ fetchWx(lastLat, lastLon, lastLabel); }, 15 * 60 * 1000);
+  })();
+
+  /* ---------- Fresh card: new fact, joke or tip every 30 min (client-side, no API) ---------- */
+  (function(){
+    var textEl = document.getElementById("freshText"),
+        kindEl = document.getElementById("freshKind"),
+        nextEl = document.getElementById("freshNext");
+    if (!textEl) return;
+    var FRESH = [
+      {k:"Tech Fact", c:"c-fact", t:"The first computer bug was a real moth, found taped inside a Harvard logbook in 1947."},
+      {k:"Tech Fact", c:"c-fact", t:"JavaScript was created in just 10 days in 1995 by Brendan Eich."},
+      {k:"Tech Fact", c:"c-fact", t:"The first website ever made is still online: info.cern.ch, from 1991."},
+      {k:"Tech Fact", c:"c-fact", t:"Python is named after the comedy show Monty Python, not the snake."},
+      {k:"Tech Fact", c:"c-fact", t:"The QWERTY keyboard was designed in the 1870s to stop typewriter keys from jamming."},
+      {k:"Tech Fact", c:"c-fact", t:"There are more than 700 programming languages in the world."},
+      {k:"Tech Fact", c:"c-fact", t:"The first programmer was Ada Lovelace — she wrote an algorithm in the 1840s, before computers existed."},
+      {k:"Tech Fact", c:"c-fact", t:"Git was created by Linus Torvalds in 2005, in about two weeks."},
+      {k:"Tech Fact", c:"c-fact", t:"The @ symbol in email was picked by Ray Tomlinson in 1971, because it was never used in names."},
+      {k:"Tech Fact", c:"c-fact", t:"The Apollo 11 guidance computer had less power than a modern pocket calculator."},
+      {k:"Tech Fact", c:"c-fact", t:"CSS stands for Cascading Style Sheets — and cascading means rules flow down like a waterfall."},
+      {k:"Tech Fact", c:"c-fact", t:"The first computer mouse was made of wood, in 1964."},
+      {k:"Tech Fact", c:"c-fact", t:"HTML was invented by Tim Berners-Lee in 1989 while he worked at CERN."},
+      {k:"Tech Fact", c:"c-fact", t:"The first domain name ever registered was symbolics.com, in 1985."},
+      {k:"Tech Fact", c:"c-fact", t:"Wi-Fi does not stand for wireless fidelity — it is just a catchy name."},
+      {k:"Tech Fact", c:"c-fact", t:"A byte is 8 bits — and the word byte was coined by Werner Buchholz in 1956."},
+      {k:"Tech Fact", c:"c-fact", t:"The first iPhone had no App Store — apps arrived a year later, in 2008."},
+      {k:"Tech Fact", c:"c-fact", t:"Linux runs on almost every supercomputer in the world, and on most of the internet's servers."},
+      {k:"Tech Fact", c:"c-fact", t:"CAPTCHA stands for Completely Automated Public Turing test to tell Computers and Humans Apart."},
+      {k:"Tech Fact", c:"c-fact", t:"Your phone today is millions of times more powerful than the computers that sent humans to the Moon."},
+      {k:"Dev Joke", c:"c-joke", t:"Why do programmers prefer dark mode? Because light attracts bugs!"},
+      {k:"Dev Joke", c:"c-joke", t:"There are only 10 kinds of people: those who understand binary and those who don't."},
+      {k:"Dev Joke", c:"c-joke", t:"A SQL query walks into a bar, sees two tables and asks: Mind if I JOIN you?"},
+      {k:"Dev Joke", c:"c-joke", t:"Why did the developer go broke? Because he used up all his cache."},
+      {k:"Dev Joke", c:"c-joke", t:"I told my computer I needed a break, and now it won't stop sending me KitKat ads."},
+      {k:"Dev Joke", c:"c-joke", t:"Why do Java developers wear glasses? Because they don't C#."},
+      {k:"Dev Joke", c:"c-joke", t:"There is no place like 127.0.0.1 — home sweet home."},
+      {k:"Dev Joke", c:"c-joke", t:"A programmer's wife said: get a loaf of bread, and if they have eggs, get a dozen. He came home with 12 loaves of bread."},
+      {k:"Dev Joke", c:"c-joke", t:"Why was the JavaScript developer sad? Because he didn't Node how to Express himself."},
+      {k:"Dev Joke", c:"c-joke", t:"Debugging is like being the detective in a crime movie where you are also the murderer."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Name your CSS classes by what they do, not how they look — .btn-primary beats .blue-button."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Always add alt text to images — it helps screen readers and boosts SEO."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Test your site on a real phone, not just by resizing your desktop browser."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Compress images before uploading — a 200KB photo can often become 40KB with no visible difference."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Use semantic HTML — header, main and footer help Google and screen readers understand your page."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Keep your functions small — if a function does more than one job, split it."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Version control everything — commit early, commit often, and write clear commit messages."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: A fast website beats a fancy one — users leave slow pages in seconds."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Use HTTPS everywhere — browsers warn visitors away from sites without it."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Write code for humans first — the computer understands it either way."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Back up your work in two places — one copy is no copy."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Learn keyboard shortcuts — they save hours every single week."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Read the error message twice before Googling it — the answer is often right there."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Mobile first — design for the small screen, then grow. Most visitors are on phones."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Never store passwords as plain text — always hash them."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Comment the why, not the what — good code explains itself."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Take breaks while debugging — a fresh mind finds bugs faster than tired eyes."},
+      {k:"Dev Tip", c:"c-tip", t:"Tip: Ship small and often — a tiny update today beats a perfect update next month."}
+    ];
+    var lastSlot = -1;
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    function render(){
+      var slot = Math.floor(Date.now() / 1800000);
+      if (slot === lastSlot) return;
+      lastSlot = slot;
+      var item = FRESH[slot % FRESH.length];
+      textEl.textContent = item.t;
+      if (kindEl) { kindEl.textContent = item.k; kindEl.className = "fresh-kind " + item.c; }
+    }
+    function tickNext(){
+      if (!nextEl) return;
+      var rem = 1800000 - (Date.now() % 1800000);
+      var s = Math.floor(rem / 1000);
+      nextEl.textContent = pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+    }
+    render(); tickNext();
+    setInterval(tickNext, 1000);
+    setInterval(render, 30000);
   })();
 
 /* ---------- RAINBOW touch pulse: rainbow ring on tap (on-demand canvas, idle = no loop) ---------- */
