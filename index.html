@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#05050a" />
+<meta name="theme-color" content="#0a0a0a" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -52,22 +52,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --bg:#05050a;
-  --bg2:#0a0a16;
-  --panel:rgba(12,12,28,.72);
-  --panel2:rgba(18,18,42,.62);
-  --text:#eaf7ff;
-  --muted:#9fb8d8;
-  --muted2:#6b7fa3;
-  --accent:#00f0ff;
-  --accent-dark:#00b8cc;
-  --accent-rgb:0,240,255;
-  --magenta:#ff2d95;
-  --magenta-rgb:255,45,149;
-  --violet:#8b5cf6;
-  --lime:#a3e635;
-  --line:rgba(0,240,255,.22);
-  --line-soft:rgba(0,240,255,.10);
+  --bg:#0a0a0a;
+  --bg2:#111111;
+  --panel:rgba(20,17,9,.72);
+  --panel2:rgba(26,22,12,.62);
+  --text:#f5f1e6;
+  --muted:#b8ad93;
+  --muted2:#8a7f68;
+  --accent:#d4af37;
+  --accent-dark:#b8860b;
+  --accent-rgb:212,175,55;
+  --gold-deep:#c9a227;
+  --gold-deep-rgb:201,162,39;
+  --gold-dark:#a67c00;
+  --champagne:#f1d27a;
+  --line:rgba(212,175,55,.22);
+  --line-soft:rgba(212,175,55,.10);
   --wa:#25d366;
   --ease:cubic-bezier(.22,1,.36,1);
   --header-h:72px;
@@ -77,20 +77,19 @@ html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
 body{
   background:
-    radial-gradient(1000px 520px at 88% -8%,rgba(0,240,255,.13),transparent 60%),
-    radial-gradient(900px 560px at -8% 32%,rgba(255,45,149,.11),transparent 60%),
-    radial-gradient(760px 480px at 55% 108%,rgba(139,92,246,.12),transparent 60%),
-    linear-gradient(rgba(0,240,255,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,240,255,.045) 1px,transparent 1px),
+    radial-gradient(1000px 520px at 88% -8%,rgba(212,175,55,.13),transparent 60%),
+    radial-gradient(900px 560px at -8% 32%,rgba(201,162,39,.11),transparent 60%),
+    radial-gradient(760px 480px at 55% 108%,rgba(241,210,122,.09),transparent 60%),
+    repeating-linear-gradient(115deg,rgba(212,175,55,.028) 0 1px,transparent 1px 18px),
     var(--bg);
-  background-size:auto,auto,auto,54px 54px,54px 54px,auto;
+  background-size:auto,auto,auto,auto,auto;
   background-attachment:fixed;
   color:var(--text);
   font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:16px;line-height:1.6;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:var(--accent);color:#05050a}
+::selection{background:var(--accent);color:#0a0a0a}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
@@ -101,21 +100,21 @@ body::after{
   content:"";position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
-#progress{position:fixed;top:0;left:0;height:3px;width:0;max-width:100%;background:linear-gradient(90deg,#00f0ff,#ff2d95);box-shadow:0 0 12px rgba(0,240,255,.7);z-index:120;pointer-events:none;transition:background-color .3s ease;will-change:width}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;max-width:100%;background:linear-gradient(90deg,#f5c542,#c9a227);box-shadow:0 0 12px rgba(212,175,55,.7);z-index:120;pointer-events:none;transition:background-color .3s ease;will-change:width}
 main,footer{position:relative;z-index:2}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
 @media(max-width:600px){.wrap{width:calc(100% - 32px)}}
 
-/* ---------- neon cyber: frosted glass cards ---------- */
+/* ---------- royal gold: frosted glass cards ---------- */
 .work-card,.svc,.builder,.play-card,.faq-item,.dcard,.tools-strip,.step,.memo-back,.memo-front,.quiz-opt,.surprise-box,dialog{
   backdrop-filter:blur(14px) saturate(1.25);
   -webkit-backdrop-filter:blur(14px) saturate(1.25);
-  border-color:rgba(0,240,255,.22);
+  border-color:rgba(212,175,55,.22);
   box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
 }
 
 /* ---------- lag fix (low-end phones): kill the heaviest paints on small screens ---------- */
-/* NEON-PERF: no continuous canvas, no backdrop-filter, no continuous animations on phones; touch pulse only */
+/* ROYAL-PERF: no continuous canvas, no backdrop-filter, no continuous animations on phones; touch pulse only */
 @media(max-width:768px){
   body{background-attachment:scroll}
   .work-card,.svc,.builder,.play-card,.faq-item,.dcard,.tools-strip,.step,.memo-back,.memo-front,.quiz-opt,.surprise-box,dialog{
@@ -127,11 +126,8 @@ main,footer{position:relative;z-index:2}
   .gs1,.gs2,.geo-tri,.geo-ring{animation:none}
   .ticker-track{animation:none}
   .avail i{animation:none}
-  .geo-grid{animation:none}
   .hero-photo-3d{animation:none}
   .typed-cursor{display:none}
-  .scanlines{display:none}
-  .wordmark em{animation:none}
 }
 
 /* ---------- header ---------- */
@@ -144,7 +140,7 @@ header{
 .header-in{width:min(1240px,100% - 40px);margin-inline:auto;display:flex;align-items:center;gap:14px}
 @media(max-width:600px){.header-in{width:calc(100% - 32px)}}
 .wordmark{font-family:"Anton",sans-serif;font-size:21px;letter-spacing:.06em;text-decoration:none;line-height:1;white-space:nowrap}
-.wordmark em{font-style:normal;color:var(--accent);text-shadow:0 0 12px rgba(0,240,255,.7);animation:neonFlicker 7s ease-in-out infinite}
+.wordmark em{font-style:normal;color:var(--accent);text-shadow:0 0 12px rgba(212,175,55,.7)}
 .wordmark small{display:block;font-family:"Manrope",sans-serif;font-size:9px;font-weight:800;letter-spacing:.32em;color:var(--muted);margin-top:3px}
 nav.main-nav{margin-left:auto;display:flex;gap:19px}
 nav.main-nav a{
@@ -226,14 +222,14 @@ nav.main-nav + .header-actions{margin-left:0}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .hero-role{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .hero-role b{color:var(--accent);font-weight:800}
-.hello{font-family:"Caveat",cursive;font-size:clamp(28px,4.5vw,42px);color:var(--accent);transform:rotate(-3deg);display:inline-block;margin-bottom:2px;text-shadow:0 0 16px rgba(0,240,255,.6)}
+.hello{font-family:"Caveat",cursive;font-size:clamp(28px,4.5vw,42px);color:var(--accent);transform:rotate(-3deg);display:inline-block;margin-bottom:2px;text-shadow:0 0 16px rgba(212,175,55,.6)}
 h1.name{
   font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:.005em;
   font-size:clamp(64px,13.5vw,168px);position:relative;z-index:2;
 }
 h1.name .row{display:block}
 h1.name .outline{color:transparent;-webkit-text-stroke:2px var(--text)}
-h1.name .red{background:linear-gradient(92deg,#00f0ff 5%,#ff2d95 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 0 14px rgba(0,240,255,.4))}
+h1.name .red{background:linear-gradient(92deg,#f5c542 5%,#c9a227 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 0 14px rgba(212,175,55,.4))}
 .hero-stage{position:relative}
 .hero-stage{position:relative;perspective:1200px}
 .hero-photo-3d{
@@ -244,28 +240,28 @@ h1.name .red{background:linear-gradient(92deg,#00f0ff 5%,#ff2d95 95%);-webkit-ba
 }
 .hero-photo{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
-  border:1px solid rgba(0,240,255,.55);
+  border:1px solid rgba(212,175,55,.55);
   clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%);
   filter:saturate(1.05) contrast(1.04);
-  box-shadow:0 0 0 1px rgba(0,240,255,.35),0 0 26px rgba(0,240,255,.38),0 0 70px rgba(255,45,149,.22),0 34px 60px rgba(0,0,0,.55);
+  box-shadow:0 0 0 1px rgba(212,175,55,.35),0 0 26px rgba(212,175,55,.38),0 0 70px rgba(201,162,39,.22),0 34px 60px rgba(0,0,0,.55);
 }
 .hero-photo-frame{
   position:absolute;inset:0;pointer-events:none;
-  border:1px solid rgba(255,45,149,.65);
+  border:1px solid rgba(201,162,39,.65);
   clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%);
   transform:translate(14px,14px) translateZ(-38px);
-  box-shadow:0 0 30px rgba(255,45,149,.35);
+  box-shadow:0 0 30px rgba(201,162,39,.35);
 }
 .hero-photo-back{
   position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(150deg,#00f0ff 0%,#ff2d95 72%);
+  background:linear-gradient(150deg,#f5c542 0%,#c9a227 72%);
   clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%);
   transform:translate(-16px,-12px) translateZ(-78px);
   opacity:.92;
 }
 .hero-badge{
   position:absolute;z-index:4;right:calc(2% + clamp(120px,19vw,240px));bottom:26px;
-  background:linear-gradient(135deg,#00f0ff,#ff2d95);color:#05050a;font-family:"Caveat",cursive;font-size:clamp(19px,2.6vw,26px);
+  background:linear-gradient(135deg,#f5c542,#c9a227);color:#0a0a0a;font-family:"Caveat",cursive;font-size:clamp(19px,2.6vw,26px);
   padding:4px 16px 6px;transform:rotate(-4deg);white-space:nowrap;
 }
 .hero-bottom{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:28px;margin-top:38px;align-items:end}
@@ -278,7 +274,7 @@ h1.name .red{background:linear-gradient(92deg,#00f0ff 5%,#ff2d95 95%);-webkit-ba
   transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s;
 }
 .btn svg{width:17px;height:17px;flex:none}
-.btn-red{background:linear-gradient(135deg,#00f0ff,#ff2d95);color:#05050a;box-shadow:0 0 18px rgba(0,240,255,.45),0 0 34px rgba(255,45,149,.28)}
+.btn-red{background:linear-gradient(135deg,#f5c542,#c9a227);color:#0a0a0a;box-shadow:0 0 18px rgba(212,175,55,.45),0 0 34px rgba(201,162,39,.28)}
 .btn-red:hover{filter:brightness(1.14);transform:translateY(-2px)}
 .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
 .btn-ghost:hover{border-color:var(--text);transform:translateY(-2px)}
@@ -323,14 +319,14 @@ h1.name .red{background:linear-gradient(92deg,#00f0ff 5%,#ff2d95 95%);-webkit-ba
 section{padding:110px 0}
 @media(max-width:700px){section{padding:72px 0}}
 .sec-head{display:flex;align-items:flex-end;gap:22px;margin-bottom:54px;flex-wrap:wrap}
-.sec-index{font-family:"Anton",sans-serif;color:var(--accent);font-size:18px;letter-spacing:.1em;padding-bottom:12px;text-shadow:0 0 14px rgba(0,240,255,.65)}
+.sec-index{font-family:"Anton",sans-serif;color:var(--accent);font-size:18px;letter-spacing:.1em;padding-bottom:12px;text-shadow:0 0 14px rgba(212,175,55,.65)}
 h2.sec-title{
   font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.95;
   font-size:clamp(44px,8vw,96px);letter-spacing:.01em;
 }
 h2.sec-title .outline{color:transparent;-webkit-text-stroke:1.5px var(--text)}
 .sec-note{margin-left:auto;max-width:300px;color:var(--muted);font-size:15px;padding-bottom:8px}
-.caveat{font-family:"Caveat",cursive;color:var(--accent);font-size:clamp(24px,3vw,32px);text-shadow:0 0 16px rgba(0,240,255,.55)}
+.caveat{font-family:"Caveat",cursive;color:var(--accent);font-size:clamp(24px,3vw,32px);text-shadow:0 0 16px rgba(212,175,55,.55)}
 
 /* work */
 .work-card{
@@ -402,7 +398,7 @@ h2.sec-title .outline{color:transparent;-webkit-text-stroke:1.5px var(--text)}
   font-size:clamp(46px,9.5vw,120px);margin:10px 0 18px;
 }
 .contact-big .outline{color:transparent;-webkit-text-stroke:1.5px var(--text)}
-.contact-big .red{background:linear-gradient(92deg,#00f0ff 5%,#ff2d95 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact-big .red{background:linear-gradient(92deg,#f5c542 5%,#c9a227 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .contact-sub{color:var(--muted);font-size:17px;max-width:56ch;margin-bottom:44px}
 .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(26px,4vw,54px);align-items:start}
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
@@ -421,7 +417,7 @@ h2.sec-title .outline{color:transparent;-webkit-text-stroke:1.5px var(--text)}
 .builder-actions .btn{flex:1 1 200px;padding:0 16px}
 .direct-cards{display:flex;flex-direction:column;gap:16px}
 .dcard{border:1px solid var(--line);background:var(--panel);padding:24px 26px;display:block;text-decoration:none;transition:border-color .25s,transform .25s var(--ease)}
-a.dcard:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 0 22px rgba(0,240,255,.3),0 12px 28px rgba(0,0,0,.45)}
+a.dcard:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 0 22px rgba(212,175,55,.3),0 12px 28px rgba(0,0,0,.45)}
 .dcard .lab{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:9px}
 .dcard .lab svg{width:17px;height:17px}
 .dcard .val{font-family:"Anton",sans-serif;font-size:clamp(19px,2.6vw,27px);letter-spacing:.02em;margin-top:10px;word-break:break-all;line-height:1.25}
@@ -468,8 +464,8 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
   border:1px solid var(--line);background:var(--panel);padding:34px 28px 38px;position:relative;overflow:hidden;
   transition:transform .45s var(--ease),border-color .3s;
 }
-.svc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00f0ff,#ff2d95);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-.svc:hover{transform:translateY(-6px);border-color:var(--magenta);box-shadow:0 0 26px rgba(255,45,149,.28),0 18px 40px rgba(0,0,0,.5)}
+.svc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#f5c542,#c9a227);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.svc:hover{transform:translateY(-6px);border-color:var(--gold-deep);box-shadow:0 0 26px rgba(201,162,39,.28),0 18px 40px rgba(0,0,0,.5)}
 .svc:hover::before{transform:scaleX(1)}
 .svc .svc-num{
   position:absolute;top:14px;right:18px;font-family:"Anton",sans-serif;font-size:44px;line-height:1;
@@ -813,7 +809,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   .btn:active,.play-card,.faq-item{transition:none;transform:none}
 }
 
-/* ---------- neon cyber: geometric hero backdrop ---------- */
+/* ---------- royal gold: geometric hero backdrop ---------- */
 .hero-geo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .geo-panel{
   position:absolute;right:-8%;top:-4%;width:54%;height:76%;
@@ -825,10 +821,9 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   background:linear-gradient(35deg,rgba(var(--accent-rgb),.14),transparent 65%);
   clip-path:polygon(0 18%,78% 0,100% 100%,0 100%);
 }
-.geo-grid{
+.royal-lines{
   position:absolute;left:-12%;right:-12%;bottom:-34px;height:215px;
-  background-image:linear-gradient(rgba(var(--accent-rgb),.17) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--accent-rgb),.17) 1px,transparent 1px);
-  background-size:46px 46px;
+  background-image:repeating-linear-gradient(115deg,rgba(var(--accent-rgb),.16) 0 1px,transparent 1px 16px);
   transform:perspective(620px) rotateX(64deg);transform-origin:bottom center;
   -webkit-mask-image:linear-gradient(to top,#000 45%,transparent 96%);mask-image:linear-gradient(to top,#000 45%,transparent 96%);
 }
@@ -849,7 +844,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   .geo-ring{width:52px;height:52px;bottom:16%}
   .geo-tri{width:34px;height:30px;top:10%;right:9%}
   .gs2{width:24px;height:24px;left:auto;right:20%;bottom:24%}
-  .geo-grid{background-image:linear-gradient(rgba(var(--accent-rgb),.22) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--accent-rgb),.22) 1px,transparent 1px)}
+  .royal-lines{background-image:repeating-linear-gradient(115deg,rgba(var(--accent-rgb),.20) 0 1px,transparent 1px 16px)}
 }
 
 /* ---------- skills (editorial rows, distinct from the service cards) ---------- */
@@ -870,7 +865,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   .skill-row .sk-tag{display:none}
 }
 
-/* ---------- service cards: hard aqua offset shadow on hover (3D slab feel) ---------- */
+/* ---------- service cards: hard gold offset shadow on hover (3D slab feel) ---------- */
 .svc{transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease)}
 .svc:hover{box-shadow:12px 14px 0 rgba(var(--accent-rgb),.15)}
 
@@ -892,7 +887,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   .skill-row:hover{padding-left:6px}
 }
 
-/* ---------- motion on every device: hero entrance, self-floating photo, live grid ----------
+/* ---------- motion on every device: hero entrance, self-floating photo, live pattern ----------
    The entrance and the photo loop are pure CSS, so they run on touch phones
    (coarse pointers, no mouse) exactly as they do on desktop. The desktop
    pointer tilt still layers on top via JS for fine pointers. */
@@ -908,29 +903,21 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
 @media (pointer:coarse),(max-width:900px){
   .hero-photo-3d{animation:heroFloat 6.5s ease-in-out infinite;will-change:transform}
 }
-@keyframes gridDrift{from{background-position:0 0,0 0}to{background-position:0 46px,0 46px}}
-.geo-grid{animation:gridDrift 1.7s linear infinite}
 @media(prefers-reduced-motion:reduce){
   .js .hero .reveal{animation:none}
   .hero-photo-3d{animation:none}
-  .geo-grid{animation:none}
 }
-/* ---------- NEON CYBER GLOW: scanlines + touch pulse canvas (on-demand only) ---------- */
-.scanlines{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.5;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+/* ---------- ROYAL touch pulse canvas (on-demand only) ---------- */
 #pulseCanvas{position:fixed;inset:0;z-index:80;pointer-events:none}
-@keyframes neonFlicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.75}94%{opacity:1}96%{opacity:.85}97%{opacity:1}}
-/* motion toggle off: kill the remaining CSS animations (grid, ticker, flicker) */
-.motion-off .geo-grid,.motion-off .ticker-track,.motion-off .gs1,.motion-off .gs2,.motion-off .geo-tri,.motion-off .geo-ring,.motion-off .avail i,.motion-off .wordmark em,.motion-off .hero-photo-3d{animation:none!important}
+/* motion toggle off: kill the remaining CSS animations (ticker, floaty) */
+.motion-off .ticker-track,.motion-off .gs1,.motion-off .gs2,.motion-off .geo-tri,.motion-off .geo-ring,.motion-off .avail i,.motion-off .hero-photo-3d{animation:none!important}
 @media(prefers-reduced-motion:reduce){
   #pulseCanvas{display:none}
-  .scanlines{display:none}
 }
 </style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
-<div class="scanlines" aria-hidden="true"></div>
 <canvas id="matrixCanvas" aria-hidden="true"></canvas>
 <div id="cursorGlow" aria-hidden="true"></div>
 <div id="sparkleLayer" aria-hidden="true"></div>
@@ -991,7 +978,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
     <div class="hero-geo" aria-hidden="true">
       <span class="geo-panel"></span>
       <span class="geo-panel2"></span>
-      <span class="geo-grid"></span>
+      <span class="royal-lines"></span>
       <span class="geo-sq gs1"></span>
       <span class="geo-sq gs2"></span>
       <span class="geo-tri"></span>
@@ -1498,7 +1485,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
             <div class="go">Start Chat &#8599;</div>
           </a>
           <a class="dcard" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=maba.net.56z@gmail.com&amp;su=Project%20Inquiry%20for%20Musayyab%20Hussain">
-            <span class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="#e32b3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email — tap to write</span>
+            <span class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email — tap to write</span>
             <div class="val">maba.net.56z@gmail.com</div>
             <div class="go">Write Email &#8599;</div>
           </a>
@@ -1568,7 +1555,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var IS_MOBILE = window.innerWidth <= 768;
-  /* NEON-PERF: on phones the heavy interactive sections (Terminal, Quiz, Memory Match)
+  /* ROYAL-PERF: on phones the heavy interactive sections (Terminal, Quiz, Memory Match)
      initialise only when the visitor scrolls near them — lighter first paint + scroll. */
   function lazyInit(el, fn){
     if (!IS_MOBILE || !el || !("IntersectionObserver" in window)) { fn(); return; }
@@ -1798,10 +1785,10 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
     toTopFloat.addEventListener("click", function(){ window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"}); });
   }
 
-  /* ---------- NEON motion toggle: CSS animations on/off (no canvas, no particles) ---------- */
+  /* ---------- ROYAL motion toggle: CSS animations on/off (no canvas, no particles) ---------- */
   var motionBtn = document.getElementById("motionBtn");
   var motionState = document.getElementById("motionState");
-  var accentRGB = "0,240,255"; /* neon cyan */
+  var accentRGB = "212,175,55"; /* royal gold */
   function setMotionUI(on){
     motionBtn.setAttribute("aria-pressed", on ? "true" : "false");
     if (motionState) motionState.textContent = on ? "On" : "Off";
@@ -1915,7 +1902,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
 
   /* ---------- hero typing effect (roles cycle; static when reduced motion) ---------- */
   var typedEl = document.getElementById("typedText");
-  if (typedEl && !reduced && !IS_MOBILE) { /* NEON-PERF: static role on phones — no reflow churn */
+  if (typedEl && !reduced && !IS_MOBILE) { /* ROYAL-PERF: static role on phones — no reflow churn */
     var roles = ["Web Developer", "App Developer", "UI Designer"];
     var ri = 0, ci = roles[0].length, deleting = false;
     (function typeLoop(){
@@ -1982,7 +1969,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   window.addEventListener("resize", sizeConfetti);
   function confettiBurst(cx, cy, count){
     if (reduced || !cctx) return;
-    var colors = ["rgb(" + accentRGB + ")", "#f5c542", "#2dd4bf", "#3b82f6", "#f2efeb"];
+    var colors = ["rgb(" + accentRGB + ")", "#f5c542", "#c9a227", "#b8860b", "#f2efeb"];
     for (var i = 0; i < count; i++) {
       cPieces.push({
         x: cx, y: cy,
@@ -2013,7 +2000,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   /* ---------- sparkle trail (desktop) + sparkle bursts on touch taps ---------- */
   if (!reduced) {
     var sLayer = document.getElementById("sparkleLayer");
-    var sColors = ["", "#f5c542", "#2dd4bf", "#f2efeb", "#3b82f6"];
+    var sColors = ["", "#f5c542", "#c9a227", "#f2efeb", "#b8860b"];
     function spawnSparkle(x, y, burst){
       if (!sLayer) return;
       var s = document.createElement("span");
@@ -2500,7 +2487,7 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
   }
   lazyInit(document.getElementById("playground"), initMemory);
 
-/* ---------- NEON touch pulse: light cyan ring on tap (on-demand canvas, idle = no loop) ---------- */
+/* ---------- ROYAL touch pulse: light gold ring on tap (on-demand canvas, idle = no loop) ---------- */
   if (!reduced) {
     var pCv = document.getElementById("pulseCanvas");
     if (pCv) {
@@ -2527,12 +2514,12 @@ h1.name,.contact-big,h2.sec-title{overflow-wrap:break-word}
           if (p.a < 0.02 || p.r >= p.max) { pulses.splice(i, 1); continue; }
           pCtx.beginPath();
           pCtx.arc(p.x, p.y, p.r, 0, 6.2832);
-          pCtx.strokeStyle = "rgba(0,240,255," + p.a.toFixed(3) + ")";
+          pCtx.strokeStyle = "rgba(212,175,55," + p.a.toFixed(3) + ")";
           pCtx.lineWidth = p.w;
           pCtx.stroke();
           pCtx.beginPath();
           pCtx.arc(p.x, p.y, p.r * 0.68, 0, 6.2832);
-          pCtx.strokeStyle = "rgba(255,45,149," + (p.a * 0.5).toFixed(3) + ")";
+          pCtx.strokeStyle = "rgba(201,162,39," + (p.a * 0.5).toFixed(3) + ")";
           pCtx.lineWidth = Math.max(1, p.w * 0.6);
           pCtx.stroke();
         }
