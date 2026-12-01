@@ -559,6 +559,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
 .fresh-kind.c-joke{color:#ff2d95}
 .fresh-kind.c-tip{color:#34c759}
 .fresh-text{font-size:clamp(16px,2vw,19px);font-weight:600;line-height:1.55;margin-top:8px}
+.lucky-num{font-family:"Anton",sans-serif;font-size:clamp(56px,10vw,84px);line-height:1;margin-top:6px;background:linear-gradient(90deg,#ff3b30,#ff9500,#ffd60a,#34c759,#00f0ff,#0a84ff,#bf5af2,#ff2d95);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fresh-foot{margin-top:16px;font-size:12px;color:var(--muted)}
 .play-hud{display:flex;align-items:center;gap:clamp(18px,4vw,40px);flex-wrap:wrap}
 .hud-item{display:flex;flex-direction:column}
@@ -1508,6 +1509,17 @@ img{-webkit-user-drag:none;user-drag:none}
         <p class="fresh-kind c-tip" id="freshKind">Dev Tip</p>
         <p class="fresh-text" id="freshText">Loading something fresh&hellip;</p>
         <p class="fresh-foot">Next update in <b id="freshNext">30:00</b> &middot; changes on its own, no reload needed</p>
+      </div>
+
+      <div class="play-card fresh-card reveal" id="luckyCard">
+        <div class="fresh-head">
+          <h3 class="fresh-title">Aaj ka <span>Lucky Number</span></h3>
+          <span class="fresh-tag"><i></i>Changes daily</span>
+        </div>
+        <p class="fresh-kind c-fact" id="luckyDate">Today</p>
+        <p class="lucky-num" id="luckyNum">--</p>
+        <p class="fresh-text" id="luckyText">Loading your lucky number&hellip;</p>
+        <p class="fresh-foot">Same number for everyone today &middot; come back tomorrow for a new one</p>
       </div>
 
       <div class="play-card reveal">
@@ -2818,6 +2830,33 @@ img{-webkit-user-drag:none;user-drag:none}
     render(); tickNext();
     setInterval(tickNext, 1000);
     setInterval(render, 30000);
+  })();
+
+  /* ---------- Lucky Number: one deterministic lucky number + fortune per day (no timers, no canvas) ---------- */
+  (function(){
+    var numEl = document.getElementById("luckyNum"),
+        textEl = document.getElementById("luckyText"),
+        dateEl = document.getElementById("luckyDate");
+    if (!numEl || !textEl) return;
+    var FORTUNES = [
+      "Today is a great day to start something small — luck is on your side.",
+      "Your code will compile on the first try today. Probably.",
+      "A good idea is coming your way — keep your notes app ready.",
+      "A bug you feared will turn out to be a one-line fix today.",
+      "Share something you made today — someone out there needs it.",
+      "Your next big win starts with one small commit today.",
+      "Coffee + focus = today is your day to ship it.",
+      "Someone will smile today because of something you build.",
+      "Today's vibe: learn one new thing, teach one new thing.",
+      "The Wi-Fi will be fast and the ideas faster. Go build!"
+    ];
+    var now = new Date();
+    var start = new Date(now.getFullYear(), 0, 0);
+    var day = Math.floor((now - start) / 86400000);
+    var seed = now.getFullYear() * 372 + day;
+    numEl.textContent = (seed * 37 % 99) + 1;
+    textEl.textContent = FORTUNES[seed % FORTUNES.length];
+    if (dateEl) dateEl.textContent = now.toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
   })();
 
 /* ---------- RAINBOW touch pulse: rainbow ring on tap (on-demand canvas, idle = no loop) ---------- */
