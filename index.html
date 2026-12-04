@@ -518,7 +518,11 @@ dialog.project::backdrop{background:rgba(0,0,0,.75)}
   .auth-welcome .aw-text{padding:28px 22px}
   .auth-welcome h4{font-size:30px}
   .aw-text.off{display:none}
-  #authLoginBtn,#authWelcome,#authLogoutBtn{display:none}
+  #authLoginBtn,#authLogoutBtn{padding:8px 10px}
+  #authWelcome{max-width:88px;overflow:hidden;text-overflow:ellipsis}
+  #authWelcome .aw-pre{display:none}
+  .hd-in{gap:12px}
+  .header-actions{gap:6px}
 }
 /* ---------- responsive: mobile stays light ---------- */
 @media(max-width:1280px){
@@ -558,6 +562,10 @@ dialog.project::backdrop{background:rgba(0,0,0,.75)}
 @media(max-width:400px){
   .hire-btn{display:none}
 }
+@media(max-width:420px){
+  .wordmark{font-size:21px}
+  #shareBtnHead{display:none}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   html{scroll-behavior:auto}
@@ -596,7 +604,7 @@ html.motion-off .ticker-track{animation:none}
       <button class="hbtn" id="matrixBtn" type="button" aria-pressed="false" aria-label="Toggle Matrix code rain background"><span class="dot"></span><span class="lbl">Matrix&nbsp;</span><span id="matrixState">Off</span></button>
       <a class="hire-btn" href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20%2F%20app.">Hire Me</a>
       <button class="hbtn" id="authLoginBtn" type="button">Login</button>
-      <span class="hbtn" id="authWelcome" style="display:none">Welcome, <b id="authUserName"></b></span>
+      <span class="hbtn" id="authWelcome" style="display:none"><span class="aw-pre">Welcome, </span><b id="authUserName"></b></span>
       <button class="hbtn" id="authLogoutBtn" type="button" style="display:none">Logout</button>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
@@ -606,19 +614,19 @@ html.motion-off .ticker-track{animation:none}
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#work"><span>01</span>Work</a>
-  <a href="#services"><span>02</span>Services</a>
-  <a href="#skills"><span>03</span>Skills</a>
-  <a href="#about"><span>04</span>About</a>
-  <a href="#experience"><span>05</span>Experience</a>
-  <a href="#process"><span>06</span>Process</a>
-  <a href="#toolkit"><span>07</span>Toolkit</a>
-  <a href="#terminal"><span>08</span>Terminal</a>
-  <a href="#playground"><span>09</span>Play</a>
-  <a href="#faq"><span>10</span>FAQ</a>
-  <a href="#contact"><span>11</span>Contact</a>
-  <a href="#auth" id="mmLoginLink"><span>12</span>Login</a>
-  <a href="#auth" id="mmLogoutLink" style="display:none"><span>12</span>Logout</a>
+  <a href="#auth" id="mmLoginLink"><span>01</span>Login</a>
+  <a href="#auth" id="mmLogoutLink" style="display:none"><span>01</span>Logout</a>
+  <a href="#work"><span>02</span>Work</a>
+  <a href="#services"><span>03</span>Services</a>
+  <a href="#skills"><span>04</span>Skills</a>
+  <a href="#about"><span>05</span>About</a>
+  <a href="#experience"><span>06</span>Experience</a>
+  <a href="#process"><span>07</span>Process</a>
+  <a href="#toolkit"><span>08</span>Toolkit</a>
+  <a href="#terminal"><span>09</span>Terminal</a>
+  <a href="#playground"><span>10</span>Play</a>
+  <a href="#faq"><span>11</span>FAQ</a>
+  <a href="#contact"><span>12</span>Contact</a>
   <div class="mm-cta">
     <a href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20%2F%20app.">WhatsApp Me</a>
     <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=maba.net.56z@gmail.com&amp;su=Project%20Inquiry%20for%20Musayyab%20Hussain">Email Me</a>
@@ -657,6 +665,7 @@ html.motion-off .ticker-track{animation:none}
         <p class="lede">Hello, I&rsquo;m <b>Musayyab Hussain</b> — a <b>web and app developer</b> who turns ideas into fast, clean, real products — from business websites to full apps with <b>AI built in</b>. If you can imagine it, I can build it.</p>
         <div class="hero-cta">
           <a class="btn btn-cyan" href="#work">View Work ↓</a>
+          <a class="btn btn-ghost" href="#auth">Login</a>
           <a class="btn btn-wa" href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20%2F%20app.">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.9 1.5 2 2.4 1.4 1.2 2.6 1.6 3 1.7.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4.1.2.1.6-.2 1.2Z"/></svg>
             WhatsApp Me</a>
@@ -671,16 +680,67 @@ html.motion-off .ticker-track{animation:none}
     <div class="scroll-cue" aria-hidden="true">Scroll</div>
   </section>
 
+  <!-- SCENE 02 — LOGIN -->
+  <section class="scene" data-theme="cyan" id="auth">
+    <div class="wrap">
+      <p class="scene-num reveal">/ 01 — Login · your account</p>
+      <h2 class="sec-title reveal">Login<br /><span class="thin">or join</span></h2>
+      <p class="sec-note reveal">Make an account to say hi — or log in if you already have one. Your account lives on my own server, nowhere else.</p>
+      <div class="auth-box reveal" id="authBox">
+        <form class="auth-form login" id="loginForm" autocomplete="on">
+          <h3>Login</h3>
+          <p class="auth-sub">Welcome back — log in to continue.</p>
+          <label for="loginId">Username or email</label>
+          <input id="loginId" name="identifier" type="text" placeholder="username or email" autocomplete="username" required />
+          <label for="loginPass">Password</label>
+          <input id="loginPass" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+          <button class="auth-submit" type="submit">Login</button>
+          <p class="auth-switch">Don&rsquo;t have an account? <button type="button" id="toRegister">Sign Up</button></p>
+          <p class="auth-msg" id="loginMsg" role="status"></p>
+        </form>
+        <form class="auth-form reg off" id="registerForm" autocomplete="on">
+          <h3>Register</h3>
+          <p class="auth-sub">Make your account in a few seconds.</p>
+          <label for="regUser">Username</label>
+          <input id="regUser" name="username" type="text" placeholder="username (3–20 characters)" autocomplete="username" required />
+          <label for="regEmail">Email</label>
+          <input id="regEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <label for="regPass">Password</label>
+          <input id="regPass" name="password" type="password" placeholder="at least 6 characters" autocomplete="new-password" required />
+          <button class="auth-submit" type="submit">Register</button>
+          <p class="auth-switch">Already have an account? <button type="button" id="toLogin">Sign In</button></p>
+          <p class="auth-msg" id="registerMsg" role="status"></p>
+        </form>
+        <div class="auth-welcome" aria-hidden="true">
+          <div class="aw-text" id="awLogin">
+            <h4>Welcome<br />back!</h4>
+            <p>We are happy to have you with us again. If you need anything, we are here to help.</p>
+          </div>
+          <div class="aw-text off" id="awRegister">
+            <h4>Welcome!</h4>
+            <p>We&rsquo;re delighted to have you here. If you need any assistance, feel free to reach out.</p>
+          </div>
+        </div>
+      </div>
+      <div class="auth-loggedin" id="authLoggedIn" style="display:none">
+        <h3>Welcome back, <span id="loggedInName"></span>!</h3>
+        <p id="loggedInEmail"></p>
+        <button class="btn btn-cyan" id="authLogoutMain" type="button">Logout</button>
+      </div>
+      <p class="auth-note" id="authNote" style="display:none">Login sirf Vercel wale link par kaam karta hai.</p>
+    </div>
+  </section>
+
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track" id="tickerTrack">
       <span>Web Development <i>✦</i></span><span>App Development <i>✦</i></span><span>AI-Powered Apps <i>✦</i></span><span>Clean Design <i>✦</i></span><span>Fast &amp; Responsive <i>✦</i></span><span>UI/UX Design <i>✦</i></span><span>Musayyab Hussain <i>✦</i></span>
     </div>
   </div>
 
-  <!-- SCENE 02 — WORK -->
+  <!-- SCENE 03 — WORK -->
   <section class="scene" data-theme="violet" id="work">
     <div class="wrap">
-      <p class="scene-num reveal">/ 01 — Selected Work</p>
+      <p class="scene-num reveal">/ 02 — Selected Work</p>
       <h2 class="sec-title reveal">Real work,<br /><span class="thin">built live</span></h2>
       <p class="sec-note reveal">Real projects, built and working — starting with my flagship build.</p>
       <div class="work-grid">
@@ -730,10 +790,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 03 — SERVICES -->
+  <!-- SCENE 04 — SERVICES -->
   <section class="scene" data-theme="pink" id="services">
     <div class="wrap">
-      <p class="scene-num reveal">/ 02 — What I Do</p>
+      <p class="scene-num reveal">/ 03 — What I Do</p>
       <h2 class="sec-title reveal">Three things,<br /><span class="thin">done properly</span></h2>
       <p class="sec-note reveal">Three things, done properly — design, code and launch, all in one place.</p>
       <div class="cards3">
@@ -759,10 +819,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 04 — SKILLS -->
+  <!-- SCENE 05 — SKILLS -->
   <section class="scene" data-theme="gold" id="skills">
     <div class="wrap">
-      <p class="scene-num reveal">/ 03 — Developer Skills</p>
+      <p class="scene-num reveal">/ 04 — Developer Skills</p>
       <h2 class="sec-title reveal">The stack<br /><span class="thin">behind it all</span></h2>
       <p class="sec-note reveal">The skills behind every build on this page — the real stack I work in every day.</p>
       <div class="cards3">
@@ -806,10 +866,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 05 — ABOUT -->
+  <!-- SCENE 06 — ABOUT -->
   <section class="scene" data-theme="cyan" id="about">
     <div class="wrap">
-      <p class="scene-num reveal">/ 04 — About Me</p>
+      <p class="scene-num reveal">/ 05 — About Me</p>
       <h2 class="sec-title reveal">Simple to use.<br /><span class="thin">Quick to load.</span></h2>
       <div class="about-grid">
         <div class="about-copy reveal">
@@ -827,10 +887,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 06 — EXPERIENCE -->
+  <!-- SCENE 07 — EXPERIENCE -->
   <section class="scene" data-theme="green" id="experience">
     <div class="wrap">
-      <p class="scene-num reveal">/ 05 — My Experience</p>
+      <p class="scene-num reveal">/ 06 — My Experience</p>
       <h2 class="sec-title reveal">What I have<br /><span class="thin">actually built</span></h2>
       <p class="sec-note reveal">What I have actually built and shipped so far — the real work, in my own track record.</p>
       <div class="exp-list">
@@ -858,10 +918,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 07 — PROCESS -->
+  <!-- SCENE 08 — PROCESS -->
   <section class="scene" data-theme="blue" id="process">
     <div class="wrap">
-      <p class="scene-num reveal">/ 06 — How I Work</p>
+      <p class="scene-num reveal">/ 07 — How I Work</p>
       <h2 class="sec-title reveal">Simple. Honest.<br /><span class="thin">No surprises.</span></h2>
       <p class="sec-note reveal">A simple, honest process — you always know what&rsquo;s happening with your project.</p>
       <div class="steps">
@@ -873,10 +933,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 08 — TOOLKIT -->
+  <!-- SCENE 09 — TOOLKIT -->
   <section class="scene" data-theme="violet" id="toolkit">
     <div class="wrap">
-      <p class="scene-num reveal">/ 07 — My Toolkit</p>
+      <p class="scene-num reveal">/ 08 — My Toolkit</p>
       <h2 class="sec-title reveal">Tools I<br /><span class="thin">use daily</span></h2>
       <p class="sec-note reveal">What is open on my screen every day — one editor, one home for the code, and the core web trio.</p>
       <div class="toolkit-row reveal">
@@ -893,10 +953,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 09 — TERMINAL -->
+  <!-- SCENE 10 — TERMINAL -->
   <section class="scene" data-theme="green" id="terminal">
     <div class="wrap">
-      <p class="scene-num reveal">/ 08 — The Terminal</p>
+      <p class="scene-num reveal">/ 09 — The Terminal</p>
       <h2 class="sec-title reveal">Interrogate<br /><span class="thin">the terminal</span></h2>
       <p class="sec-note reveal">Don&rsquo;t just read about the developer — interrogate his terminal. Type a command, press Enter.</p>
       <div class="glass term reveal" style="margin-top:30px">
@@ -920,10 +980,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 10 — PLAYGROUND -->
+  <!-- SCENE 11 — PLAYGROUND -->
   <section class="scene" data-theme="pink" id="playground">
     <div class="wrap">
-      <p class="scene-num reveal">/ 09 — The Playground</p>
+      <p class="scene-num reveal">/ 10 — The Playground</p>
       <h2 class="sec-title reveal">Ship bugs.<br /><span class="thin">Squash them.</span></h2>
       <p class="sec-note reveal">Every developer ships bugs. Squashing them fast is the fun part — try it yourself.</p>
       <div class="play-grid">
@@ -982,10 +1042,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 11 — FAQ -->
+  <!-- SCENE 12 — FAQ -->
   <section class="scene" data-theme="cyan" id="faq">
     <div class="wrap">
-      <p class="scene-num reveal">/ 10 — Common Questions</p>
+      <p class="scene-num reveal">/ 11 — Common Questions</p>
       <h2 class="sec-title reveal">Before<br /><span class="thin">you ask</span></h2>
       <p class="sec-note reveal">Quick answers before you message — anything else, just ask me directly.</p>
       <div class="faq-list">
@@ -1013,7 +1073,7 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 12 — CONTACT -->
+  <!-- SCENE 13 — CONTACT -->
   <section class="scene" data-theme="gold" id="contact">
     <div class="wrap">
       <div class="cta-band reveal">
@@ -1023,7 +1083,7 @@ html.motion-off .ticker-track{animation:none}
         </div>
         <a class="btn btn-wa" href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20%2F%20app.">Start on WhatsApp</a>
       </div>
-      <p class="scene-num reveal">/ 11 — Contact · got a project in mind?</p>
+      <p class="scene-num reveal">/ 12 — Contact · got a project in mind?</p>
       <h2 class="sec-title reveal">Let&rsquo;s work<br /><span class="thin">together</span></h2>
       <p class="sec-note reveal">Write your message below and send it straight to my WhatsApp or email — or just tap a card to reach me directly. I reply personally.</p>
       <div class="contact-grid">
@@ -1056,57 +1116,6 @@ html.motion-off .ticker-track{animation:none}
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- SCENE 13 — LOGIN -->
-  <section class="scene" data-theme="cyan" id="auth">
-    <div class="wrap">
-      <p class="scene-num reveal">/ 12 — Login · your account</p>
-      <h2 class="sec-title reveal">Login<br /><span class="thin">or join</span></h2>
-      <p class="sec-note reveal">Make an account to say hi — or log in if you already have one. Your account lives on my own server, nowhere else.</p>
-      <div class="auth-box reveal" id="authBox">
-        <form class="auth-form login" id="loginForm" autocomplete="on">
-          <h3>Login</h3>
-          <p class="auth-sub">Welcome back — log in to continue.</p>
-          <label for="loginId">Username or email</label>
-          <input id="loginId" name="identifier" type="text" placeholder="username or email" autocomplete="username" required />
-          <label for="loginPass">Password</label>
-          <input id="loginPass" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
-          <button class="auth-submit" type="submit">Login</button>
-          <p class="auth-switch">Don&rsquo;t have an account? <button type="button" id="toRegister">Sign Up</button></p>
-          <p class="auth-msg" id="loginMsg" role="status"></p>
-        </form>
-        <form class="auth-form reg off" id="registerForm" autocomplete="on">
-          <h3>Register</h3>
-          <p class="auth-sub">Make your account in a few seconds.</p>
-          <label for="regUser">Username</label>
-          <input id="regUser" name="username" type="text" placeholder="username (3–20 characters)" autocomplete="username" required />
-          <label for="regEmail">Email</label>
-          <input id="regEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
-          <label for="regPass">Password</label>
-          <input id="regPass" name="password" type="password" placeholder="at least 6 characters" autocomplete="new-password" required />
-          <button class="auth-submit" type="submit">Register</button>
-          <p class="auth-switch">Already have an account? <button type="button" id="toLogin">Sign In</button></p>
-          <p class="auth-msg" id="registerMsg" role="status"></p>
-        </form>
-        <div class="auth-welcome" aria-hidden="true">
-          <div class="aw-text" id="awLogin">
-            <h4>Welcome<br />back!</h4>
-            <p>We are happy to have you with us again. If you need anything, we are here to help.</p>
-          </div>
-          <div class="aw-text off" id="awRegister">
-            <h4>Welcome!</h4>
-            <p>We&rsquo;re delighted to have you here. If you need any assistance, feel free to reach out.</p>
-          </div>
-        </div>
-      </div>
-      <div class="auth-loggedin" id="authLoggedIn" style="display:none">
-        <h3>Welcome back, <span id="loggedInName"></span>!</h3>
-        <p id="loggedInEmail"></p>
-        <button class="btn btn-cyan" id="authLogoutMain" type="button">Logout</button>
-      </div>
-      <p class="auth-note" id="authNote" style="display:none">Login sirf Vercel wale link par kaam karta hai.</p>
     </div>
   </section>
 
