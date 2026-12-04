@@ -463,7 +463,67 @@ dialog.project::backdrop{background:rgba(0,0,0,.75)}
   background:linear-gradient(140deg,#131a3a,#070818 60%),radial-gradient(420px 200px at 85% 0%,rgba(191,90,242,.5),transparent 65%);
   border:1px solid var(--line)}
 .dlg-visual b{font-family:var(--disp);font-size:56px;color:#fff;text-shadow:0 0 26px rgba(0,240,255,.6)}
+/* ---------- login / register (reel-style sliding panels) ---------- */
+.auth-box{position:relative;max-width:900px;margin:34px auto 0;border:1px solid var(--line);border-radius:28px;
+  overflow:hidden;background:#070a14;min-height:600px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(0,240,255,.08)}
+.auth-form{position:absolute;top:0;bottom:0;left:0;width:50%;padding:40px 36px;display:flex;flex-direction:column;justify-content:center;
+  transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+.auth-form h3{font-family:var(--disp);font-size:44px;text-transform:uppercase;line-height:1;color:#fff;
+  text-shadow:0 0 22px rgba(0,240,255,.4);margin-bottom:8px}
+.auth-form .auth-sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+.auth-form label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin:16px 0 6px}
+.auth-form input{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;
+  color:var(--ink);padding:13px 14px;font-size:15px;outline:none;transition:border-color .25s,box-shadow .25s}
+.auth-form input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,240,255,.15)}
+.auth-form input::placeholder{color:#5b6480}
+.auth-submit{margin-top:26px;width:100%;border:0;border-radius:99px;padding:14px 20px;font-weight:800;font-size:15px;
+  color:#04121a;background:linear-gradient(90deg,var(--cyan),#7dd8ff);
+  box-shadow:0 0 26px rgba(0,240,255,.4);transition:.25s}
+.auth-submit:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(0,240,255,.55)}
+.auth-submit:disabled{opacity:.55;transform:none;cursor:wait}
+.auth-switch{margin-top:20px;text-align:center;color:var(--muted);font-size:14px}
+.auth-switch button{background:none;border:0;color:var(--cyan);font-weight:700;font-size:14px;padding:0}
+.auth-switch button:hover{text-decoration:underline}
+.auth-form.reg{left:auto;right:0}
+.auth-form.off{opacity:0;transform:translateX(70px);filter:blur(10px);pointer-events:none}
+.auth-form.reg.off{transform:translateX(-70px)}
+.auth-welcome{position:absolute;top:0;bottom:0;left:50%;width:50%;overflow:hidden;z-index:2;
+  background:linear-gradient(135deg,#0a84ff,#bf5af2 45%,#ff2d95);transition:left .7s ease}
+.auth-box.register-mode .auth-welcome{left:0}
+.auth-welcome::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(165deg,rgba(255,255,255,.14),transparent 45%)}
+.aw-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:40px 38px;color:#fff;transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+.aw-text.off{opacity:0;transform:translateX(40px);filter:blur(10px);pointer-events:none}
+.auth-welcome h4{font-family:var(--disp);font-size:38px;line-height:1.05;text-transform:uppercase;
+  text-shadow:0 0 24px rgba(0,0,0,.35);margin-bottom:12px}
+.auth-welcome p{font-size:15px;color:rgba(255,255,255,.88);max-width:300px}
+.auth-msg{min-height:22px;margin-top:16px;font-size:14px;color:#ffb4c8;text-align:center}
+.auth-msg.ok{color:#7dffa8}
+.auth-note{margin:22px auto 0;max-width:900px;text-align:center;color:var(--muted);font-size:13px}
+.auth-loggedin{max-width:900px;margin:34px auto 0;border:1px solid var(--line);border-radius:28px;
+  background:#070a14;padding:44px 36px;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(0,240,255,.08)}
+.auth-loggedin h3{font-family:var(--disp);font-size:40px;text-transform:uppercase;color:#fff;
+  text-shadow:0 0 22px rgba(0,240,255,.4);margin-bottom:8px}
+.auth-loggedin p{color:var(--muted);margin-bottom:24px}
+#authWelcome b{color:var(--cyan);font-weight:700}
+@media(max-width:768px){
+  .auth-box{min-height:0}
+  .auth-form{position:static;width:100%;padding:30px 22px}
+  .auth-form.off{display:none}
+  .auth-welcome{position:static;width:100%;left:auto !important;min-height:190px}
+  .auth-welcome .aw-text{padding:28px 22px}
+  .auth-welcome h4{font-size:30px}
+  .aw-text.off{display:none}
+  #authLoginBtn,#authWelcome,#authLogoutBtn{display:none}
+}
 /* ---------- responsive: mobile stays light ---------- */
+@media(max-width:1280px){
+  .wc-pill{display:none}
+}
 @media(max-width:1020px){
   .main-nav{display:none}
   .work-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
@@ -535,6 +595,9 @@ html.motion-off .ticker-track{animation:none}
       <button class="hbtn" id="motionBtn" type="button" aria-pressed="true" aria-label="Toggle motion effects"><span class="dot"></span><span class="lbl">Motion&nbsp;</span><span id="motionState">On</span></button>
       <button class="hbtn" id="matrixBtn" type="button" aria-pressed="false" aria-label="Toggle Matrix code rain background"><span class="dot"></span><span class="lbl">Matrix&nbsp;</span><span id="matrixState">Off</span></button>
       <a class="hire-btn" href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20%2F%20app.">Hire Me</a>
+      <button class="hbtn" id="authLoginBtn" type="button">Login</button>
+      <span class="hbtn" id="authWelcome" style="display:none">Welcome, <b id="authUserName"></b></span>
+      <button class="hbtn" id="authLogoutBtn" type="button" style="display:none">Logout</button>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
@@ -554,6 +617,8 @@ html.motion-off .ticker-track{animation:none}
   <a href="#playground"><span>09</span>Play</a>
   <a href="#faq"><span>10</span>FAQ</a>
   <a href="#contact"><span>11</span>Contact</a>
+  <a href="#auth" id="mmLoginLink"><span>12</span>Login</a>
+  <a href="#auth" id="mmLogoutLink" style="display:none"><span>12</span>Logout</a>
   <div class="mm-cta">
     <a href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20%2F%20app.">WhatsApp Me</a>
     <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=maba.net.56z@gmail.com&amp;su=Project%20Inquiry%20for%20Musayyab%20Hussain">Email Me</a>
@@ -565,7 +630,7 @@ html.motion-off .ticker-track{animation:none}
   <!-- SCENE 01 — HERO -->
   <section class="scene hero" data-theme="blue" id="hero">
     <span class="hero-side l" aria-hidden="true">Web — App — AI</span>
-    <span class="hero-side r" aria-hidden="true">Scroll — 12 Scenes</span>
+    <span class="hero-side r" aria-hidden="true">Scroll — 13 Scenes</span>
     <div class="wrap hero-grid">
       <div class="hero-head reveal in">
         <div class="hero-eyebrow">
@@ -994,6 +1059,57 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
+  <!-- SCENE 13 — LOGIN -->
+  <section class="scene" data-theme="cyan" id="auth">
+    <div class="wrap">
+      <p class="scene-num reveal">/ 12 — Login · your account</p>
+      <h2 class="sec-title reveal">Login<br /><span class="thin">or join</span></h2>
+      <p class="sec-note reveal">Make an account to say hi — or log in if you already have one. Your account lives on my own server, nowhere else.</p>
+      <div class="auth-box reveal" id="authBox">
+        <form class="auth-form login" id="loginForm" autocomplete="on">
+          <h3>Login</h3>
+          <p class="auth-sub">Welcome back — log in to continue.</p>
+          <label for="loginId">Username or email</label>
+          <input id="loginId" name="identifier" type="text" placeholder="username or email" autocomplete="username" required />
+          <label for="loginPass">Password</label>
+          <input id="loginPass" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+          <button class="auth-submit" type="submit">Login</button>
+          <p class="auth-switch">Don&rsquo;t have an account? <button type="button" id="toRegister">Sign Up</button></p>
+          <p class="auth-msg" id="loginMsg" role="status"></p>
+        </form>
+        <form class="auth-form reg off" id="registerForm" autocomplete="on">
+          <h3>Register</h3>
+          <p class="auth-sub">Make your account in a few seconds.</p>
+          <label for="regUser">Username</label>
+          <input id="regUser" name="username" type="text" placeholder="username (3–20 characters)" autocomplete="username" required />
+          <label for="regEmail">Email</label>
+          <input id="regEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <label for="regPass">Password</label>
+          <input id="regPass" name="password" type="password" placeholder="at least 6 characters" autocomplete="new-password" required />
+          <button class="auth-submit" type="submit">Register</button>
+          <p class="auth-switch">Already have an account? <button type="button" id="toLogin">Sign In</button></p>
+          <p class="auth-msg" id="registerMsg" role="status"></p>
+        </form>
+        <div class="auth-welcome" aria-hidden="true">
+          <div class="aw-text" id="awLogin">
+            <h4>Welcome<br />back!</h4>
+            <p>We are happy to have you with us again. If you need anything, we are here to help.</p>
+          </div>
+          <div class="aw-text off" id="awRegister">
+            <h4>Welcome!</h4>
+            <p>We&rsquo;re delighted to have you here. If you need any assistance, feel free to reach out.</p>
+          </div>
+        </div>
+      </div>
+      <div class="auth-loggedin" id="authLoggedIn" style="display:none">
+        <h3>Welcome back, <span id="loggedInName"></span>!</h3>
+        <p id="loggedInEmail"></p>
+        <button class="btn btn-cyan" id="authLogoutMain" type="button">Logout</button>
+      </div>
+      <p class="auth-note" id="authNote" style="display:none">Login sirf Vercel wale link par kaam karta hai.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site">
@@ -1007,7 +1123,7 @@ html.motion-off .ticker-track{animation:none}
         <a href="#work">Work</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#experience">Experience</a>
       </nav>
       <nav class="foot-nav" aria-label="Footer 2">
-        <a href="#process">Process</a><a href="#toolkit">Toolkit</a><a href="#terminal">Terminal</a><a href="#faq">FAQ</a>
+        <a href="#process">Process</a><a href="#toolkit">Toolkit</a><a href="#terminal">Terminal</a><a href="#faq">FAQ</a><a href="#auth">Login</a>
       </nav>
       <nav class="foot-nav" aria-label="Footer contact">
         <a href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio.">WhatsApp</a>
@@ -2055,6 +2171,175 @@ html.motion-off .ticker-track{animation:none}
   document.addEventListener("visibilitychange",function(){
     if(document.hidden)showVeil();else hideVeil();
   });
+})();
+</script>
+
+<script>
+/* ---------- login / register (own Vercel server, no third party) ---------- */
+(function(){
+  var TOKEN_KEY = "maba_auth_token";
+  var box = document.getElementById("authBox");
+  var loginForm = document.getElementById("loginForm");
+  var registerForm = document.getElementById("registerForm");
+  var loginMsg = document.getElementById("loginMsg");
+  var registerMsg = document.getElementById("registerMsg");
+  var note = document.getElementById("authNote");
+  var loggedInBox = document.getElementById("authLoggedIn");
+  var loggedInName = document.getElementById("loggedInName");
+  var loggedInEmail = document.getElementById("loggedInEmail");
+  var loginBtn = document.getElementById("authLoginBtn");
+  var welcomeEl = document.getElementById("authWelcome");
+  var userNameEl = document.getElementById("authUserName");
+  var logoutBtn = document.getElementById("authLogoutBtn");
+  var logoutMain = document.getElementById("authLogoutMain");
+  var mmLogin = document.getElementById("mmLoginLink");
+  var mmLogout = document.getElementById("mmLogoutLink");
+  if (!box || !loginForm || !registerForm) return;
+
+  function setMsg(el, text, ok){
+    if (!el) return;
+    el.textContent = text || "";
+    el.classList.toggle("ok", !!ok);
+  }
+  function showNote(){ if (note) note.style.display = "block"; }
+  function getToken(){ try { return localStorage.getItem(TOKEN_KEY); } catch(e){ return null; } }
+  function setToken(t){ try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch(e){} }
+
+  function api(path, opts){
+    opts = opts || {};
+    var headers = {"Content-Type": "application/json"};
+    var token = getToken();
+    if (token) headers["Authorization"] = "Bearer " + token;
+    return fetch(path, {
+      method: opts.method || "GET",
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function(res){
+      return res.text().then(function(txt){
+        var data = null;
+        try { data = JSON.parse(txt); } catch(e){ data = null; }
+        if (!data) {
+          var err = new Error("bad_response");
+          err.unavailable = true;
+          throw err;
+        }
+        if (!res.ok) {
+          var e2 = new Error((data && data.message) || "Request failed");
+          e2.code = data && data.error;
+          e2.unavailable = (data && data.error === "service_unavailable");
+          throw e2;
+        }
+        return data;
+      });
+    }).catch(function(err){
+      if (err && err.name === "TypeError") {
+        var e3 = new Error("unreachable");
+        e3.unavailable = true;
+        throw e3;
+      }
+      throw err;
+    });
+  }
+
+  function setLoggedIn(user){
+    if (user) {
+      box.style.display = "none";
+      if (loggedInBox) loggedInBox.style.display = "block";
+      if (loggedInName) loggedInName.textContent = user.username;
+      if (loggedInEmail) loggedInEmail.textContent = user.email;
+      if (loginBtn) loginBtn.style.display = "none";
+      if (welcomeEl) { welcomeEl.style.display = ""; if (userNameEl) userNameEl.textContent = user.username; }
+      if (logoutBtn) logoutBtn.style.display = "";
+      if (mmLogin) mmLogin.style.display = "none";
+      if (mmLogout) mmLogout.style.display = "";
+    } else {
+      box.style.display = "";
+      if (loggedInBox) loggedInBox.style.display = "none";
+      if (loginBtn) loginBtn.style.display = "";
+      if (welcomeEl) welcomeEl.style.display = "none";
+      if (logoutBtn) logoutBtn.style.display = "none";
+      if (mmLogin) mmLogin.style.display = "";
+      if (mmLogout) mmLogout.style.display = "none";
+    }
+  }
+
+  function showPanel(which){
+    var reg = (which === "register");
+    box.classList.toggle("register-mode", reg);
+    loginForm.classList.toggle("off", reg);
+    registerForm.classList.toggle("off", !reg);
+    var awL = document.getElementById("awLogin");
+    var awR = document.getElementById("awRegister");
+    if (awL) awL.classList.toggle("off", reg);
+    if (awR) awR.classList.toggle("off", !reg);
+    setMsg(loginMsg, "");
+    setMsg(registerMsg, "");
+  }
+
+  document.getElementById("toRegister").addEventListener("click", function(){ showPanel("register"); });
+  document.getElementById("toLogin").addEventListener("click", function(){ showPanel("login"); });
+  if (loginBtn) loginBtn.addEventListener("click", function(){
+    var el = document.getElementById("auth");
+    if (el) el.scrollIntoView({behavior: "smooth"});
+  });
+
+  loginForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var btn = loginForm.querySelector(".auth-submit");
+    setMsg(loginMsg, "");
+    btn.disabled = true;
+    api("/api/auth/login", {method: "POST", body: {
+      identifier: document.getElementById("loginId").value.trim(),
+      password: document.getElementById("loginPass").value
+    }}).then(function(data){
+      if (data.token) setToken(data.token);
+      setMsg(loginMsg, "Logged in — welcome back!", true);
+      setLoggedIn(data.user);
+    }).catch(function(err){
+      if (err.unavailable) showNote();
+      setMsg(loginMsg, err.message || "Login failed. Try again.");
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  registerForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var btn = registerForm.querySelector(".auth-submit");
+    setMsg(registerMsg, "");
+    btn.disabled = true;
+    api("/api/auth/signup", {method: "POST", body: {
+      username: document.getElementById("regUser").value.trim(),
+      email: document.getElementById("regEmail").value.trim(),
+      password: document.getElementById("regPass").value
+    }}).then(function(data){
+      if (data.token) setToken(data.token);
+      setMsg(registerMsg, "Account ban gaya — welcome!", true);
+      setLoggedIn(data.user);
+    }).catch(function(err){
+      if (err.unavailable) showNote();
+      setMsg(registerMsg, err.message || "Could not make the account. Try again.");
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  function doLogout(){
+    var done = function(){ setToken(null); setLoggedIn(null); };
+    if (getToken()) api("/api/auth/logout", {method: "POST"}).then(done, done);
+    else done();
+  }
+  if (logoutBtn) logoutBtn.addEventListener("click", doLogout);
+  if (logoutMain) logoutMain.addEventListener("click", doLogout);
+  if (mmLogout) mmLogout.addEventListener("click", function(e){ e.preventDefault(); doLogout(); });
+
+  /* restore session on load */
+  if (getToken()) {
+    api("/api/auth/me").then(function(data){
+      if (data.user) setLoggedIn(data.user);
+      else { setToken(null); setLoggedIn(null); }
+    }).catch(function(err){
+      if (err.unavailable) showNote();
+      setToken(null);
+      setLoggedIn(null);
+    });
+  }
 })();
 </script>
 </body>
