@@ -463,71 +463,7 @@ dialog.project::backdrop{background:rgba(0,0,0,.75)}
   background:linear-gradient(140deg,#131a3a,#070818 60%),radial-gradient(420px 200px at 85% 0%,rgba(191,90,242,.5),transparent 65%);
   border:1px solid var(--line)}
 .dlg-visual b{font-family:var(--disp);font-size:56px;color:#fff;text-shadow:0 0 26px rgba(0,240,255,.6)}
-/* ---------- login / register (reel-style sliding panels) ---------- */
-.auth-box{position:relative;max-width:900px;margin:34px auto 0;border:1px solid var(--line);border-radius:28px;
-  overflow:hidden;background:#070a14;min-height:600px;
-  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(0,240,255,.08)}
-.auth-form{position:absolute;top:0;bottom:0;left:0;width:50%;padding:40px 36px;display:flex;flex-direction:column;justify-content:center;
-  transition:opacity .7s ease,transform .7s ease,filter .7s ease}
-.auth-form h3{font-family:var(--disp);font-size:44px;text-transform:uppercase;line-height:1;color:#fff;
-  text-shadow:0 0 22px rgba(0,240,255,.4);margin-bottom:8px}
-.auth-form .auth-sub{color:var(--muted);font-size:14px;margin-bottom:24px}
-.auth-form label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--muted);margin:16px 0 6px}
-.auth-form input{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;
-  color:var(--ink);padding:13px 14px;font-size:15px;outline:none;transition:border-color .25s,box-shadow .25s}
-.auth-form input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,240,255,.15)}
-.auth-form input::placeholder{color:#5b6480}
-.auth-submit{margin-top:26px;width:100%;border:0;border-radius:99px;padding:14px 20px;font-weight:800;font-size:15px;
-  color:#04121a;background:linear-gradient(90deg,var(--cyan),#7dd8ff);
-  box-shadow:0 0 26px rgba(0,240,255,.4);transition:.25s}
-.auth-submit:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(0,240,255,.55)}
-.auth-submit:disabled{opacity:.55;transform:none;cursor:wait}
-.auth-switch{margin-top:20px;text-align:center;color:var(--muted);font-size:14px}
-.auth-switch button{background:none;border:0;color:var(--cyan);font-weight:700;font-size:14px;padding:0}
-.auth-switch button:hover{text-decoration:underline}
-.auth-form.reg{left:auto;right:0}
-.auth-form.off{opacity:0;transform:translateX(70px);filter:blur(10px);pointer-events:none}
-.auth-form.reg.off{transform:translateX(-70px)}
-.auth-welcome{position:absolute;top:0;bottom:0;left:50%;width:50%;overflow:hidden;z-index:2;
-  background:linear-gradient(135deg,#0a84ff,#bf5af2 45%,#ff2d95);transition:left .7s ease}
-.auth-box.register-mode .auth-welcome{left:0}
-.auth-welcome::before{content:"";position:absolute;inset:0;
-  background:linear-gradient(165deg,rgba(255,255,255,.14),transparent 45%)}
-.aw-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
-  padding:40px 38px;color:#fff;transition:opacity .7s ease,transform .7s ease,filter .7s ease}
-.aw-text.off{opacity:0;transform:translateX(40px);filter:blur(10px);pointer-events:none}
-.auth-welcome h4{font-family:var(--disp);font-size:38px;line-height:1.05;text-transform:uppercase;
-  text-shadow:0 0 24px rgba(0,0,0,.35);margin-bottom:12px}
-.auth-welcome p{font-size:15px;color:rgba(255,255,255,.88);max-width:300px}
-.auth-msg{min-height:22px;margin-top:16px;font-size:14px;color:#ffb4c8;text-align:center}
-.auth-msg.ok{color:#7dffa8}
-.auth-note{margin:22px auto 0;max-width:900px;text-align:center;color:var(--muted);font-size:13px}
-.auth-loggedin{max-width:900px;margin:34px auto 0;border:1px solid var(--line);border-radius:28px;
-  background:#070a14;padding:44px 36px;text-align:center;
-  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(0,240,255,.08)}
-.auth-loggedin h3{font-family:var(--disp);font-size:40px;text-transform:uppercase;color:#fff;
-  text-shadow:0 0 22px rgba(0,240,255,.4);margin-bottom:8px}
-.auth-loggedin p{color:var(--muted);margin-bottom:24px}
-#authWelcome b{color:var(--cyan);font-weight:700}
-@media(max-width:768px){
-  .auth-box{min-height:0}
-  .auth-form{position:static;width:100%;padding:30px 22px}
-  .auth-form.off{display:none}
-  .auth-welcome{position:static;width:100%;left:auto !important;min-height:190px}
-  .auth-welcome .aw-text{padding:28px 22px}
-  .auth-welcome h4{font-size:30px}
-  .aw-text.off{display:none}
-  #authLoginBtn,#authLogoutBtn{padding:8px 10px}
-  #authWelcome{max-width:88px;overflow:hidden;text-overflow:ellipsis}
-  #authWelcome .aw-pre{display:none}
-  .hd-in{gap:12px}
-  .header-actions{gap:6px}
-}
 /* ---------- responsive: mobile stays light ---------- */
-@media(max-width:1280px){
-  .wc-pill{display:none}
-}
 @media(max-width:1020px){
   .main-nav{display:none}
   .work-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
@@ -561,10 +497,6 @@ dialog.project::backdrop{background:rgba(0,0,0,.75)}
 }
 @media(max-width:400px){
   .hire-btn{display:none}
-}
-@media(max-width:420px){
-  .wordmark{font-size:21px}
-  #shareBtnHead{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -603,9 +535,6 @@ html.motion-off .ticker-track{animation:none}
       <button class="hbtn" id="motionBtn" type="button" aria-pressed="true" aria-label="Toggle motion effects"><span class="dot"></span><span class="lbl">Motion&nbsp;</span><span id="motionState">On</span></button>
       <button class="hbtn" id="matrixBtn" type="button" aria-pressed="false" aria-label="Toggle Matrix code rain background"><span class="dot"></span><span class="lbl">Matrix&nbsp;</span><span id="matrixState">Off</span></button>
       <a class="hire-btn" href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20%2F%20app.">Hire Me</a>
-      <button class="hbtn" id="authLoginBtn" type="button">Login</button>
-      <span class="hbtn" id="authWelcome" style="display:none"><span class="aw-pre">Welcome, </span><b id="authUserName"></b></span>
-      <button class="hbtn" id="authLogoutBtn" type="button" style="display:none">Logout</button>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
@@ -614,19 +543,17 @@ html.motion-off .ticker-track{animation:none}
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#auth" id="mmLoginLink"><span>01</span>Login</a>
-  <a href="#auth" id="mmLogoutLink" style="display:none"><span>01</span>Logout</a>
-  <a href="#work"><span>02</span>Work</a>
-  <a href="#services"><span>03</span>Services</a>
-  <a href="#skills"><span>04</span>Skills</a>
-  <a href="#about"><span>05</span>About</a>
-  <a href="#experience"><span>06</span>Experience</a>
-  <a href="#process"><span>07</span>Process</a>
-  <a href="#toolkit"><span>08</span>Toolkit</a>
-  <a href="#terminal"><span>09</span>Terminal</a>
-  <a href="#playground"><span>10</span>Play</a>
-  <a href="#faq"><span>11</span>FAQ</a>
-  <a href="#contact"><span>12</span>Contact</a>
+  <a href="#work"><span>01</span>Work</a>
+  <a href="#services"><span>02</span>Services</a>
+  <a href="#skills"><span>03</span>Skills</a>
+  <a href="#about"><span>04</span>About</a>
+  <a href="#experience"><span>05</span>Experience</a>
+  <a href="#process"><span>06</span>Process</a>
+  <a href="#toolkit"><span>07</span>Toolkit</a>
+  <a href="#terminal"><span>08</span>Terminal</a>
+  <a href="#playground"><span>09</span>Play</a>
+  <a href="#faq"><span>10</span>FAQ</a>
+  <a href="#contact"><span>11</span>Contact</a>
   <div class="mm-cta">
     <a href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20%2F%20app.">WhatsApp Me</a>
     <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=maba.net.56z@gmail.com&amp;su=Project%20Inquiry%20for%20Musayyab%20Hussain">Email Me</a>
@@ -638,7 +565,7 @@ html.motion-off .ticker-track{animation:none}
   <!-- SCENE 01 — HERO -->
   <section class="scene hero" data-theme="blue" id="hero">
     <span class="hero-side l" aria-hidden="true">Web — App — AI</span>
-    <span class="hero-side r" aria-hidden="true">Scroll — 13 Scenes</span>
+    <span class="hero-side r" aria-hidden="true">Scroll — 12 Scenes</span>
     <div class="wrap hero-grid">
       <div class="hero-head reveal in">
         <div class="hero-eyebrow">
@@ -665,7 +592,6 @@ html.motion-off .ticker-track{animation:none}
         <p class="lede">Hello, I&rsquo;m <b>Musayyab Hussain</b> — a <b>web and app developer</b> who turns ideas into fast, clean, real products — from business websites to full apps with <b>AI built in</b>. If you can imagine it, I can build it.</p>
         <div class="hero-cta">
           <a class="btn btn-cyan" href="#work">View Work ↓</a>
-          <a class="btn btn-ghost" href="#auth">Login</a>
           <a class="btn btn-wa" href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20%2F%20app.">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.9 1.5 2 2.4 1.4 1.2 2.6 1.6 3 1.7.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4.1.2.1.6-.2 1.2Z"/></svg>
             WhatsApp Me</a>
@@ -680,67 +606,16 @@ html.motion-off .ticker-track{animation:none}
     <div class="scroll-cue" aria-hidden="true">Scroll</div>
   </section>
 
-  <!-- SCENE 02 — LOGIN -->
-  <section class="scene" data-theme="cyan" id="auth">
-    <div class="wrap">
-      <p class="scene-num reveal">/ 01 — Login · your account</p>
-      <h2 class="sec-title reveal">Login<br /><span class="thin">or join</span></h2>
-      <p class="sec-note reveal">Make an account to say hi — or log in if you already have one. Your account lives on my own server, nowhere else.</p>
-      <div class="auth-box reveal" id="authBox">
-        <form class="auth-form login" id="loginForm" autocomplete="on">
-          <h3>Login</h3>
-          <p class="auth-sub">Welcome back — log in to continue.</p>
-          <label for="loginId">Username or email</label>
-          <input id="loginId" name="identifier" type="text" placeholder="username or email" autocomplete="username" required />
-          <label for="loginPass">Password</label>
-          <input id="loginPass" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
-          <button class="auth-submit" type="submit">Login</button>
-          <p class="auth-switch">Don&rsquo;t have an account? <button type="button" id="toRegister">Sign Up</button></p>
-          <p class="auth-msg" id="loginMsg" role="status"></p>
-        </form>
-        <form class="auth-form reg off" id="registerForm" autocomplete="on">
-          <h3>Register</h3>
-          <p class="auth-sub">Make your account in a few seconds.</p>
-          <label for="regUser">Username</label>
-          <input id="regUser" name="username" type="text" placeholder="username (3–20 characters)" autocomplete="username" required />
-          <label for="regEmail">Email</label>
-          <input id="regEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
-          <label for="regPass">Password</label>
-          <input id="regPass" name="password" type="password" placeholder="at least 6 characters" autocomplete="new-password" required />
-          <button class="auth-submit" type="submit">Register</button>
-          <p class="auth-switch">Already have an account? <button type="button" id="toLogin">Sign In</button></p>
-          <p class="auth-msg" id="registerMsg" role="status"></p>
-        </form>
-        <div class="auth-welcome" aria-hidden="true">
-          <div class="aw-text" id="awLogin">
-            <h4>Welcome<br />back!</h4>
-            <p>We are happy to have you with us again. If you need anything, we are here to help.</p>
-          </div>
-          <div class="aw-text off" id="awRegister">
-            <h4>Welcome!</h4>
-            <p>We&rsquo;re delighted to have you here. If you need any assistance, feel free to reach out.</p>
-          </div>
-        </div>
-      </div>
-      <div class="auth-loggedin" id="authLoggedIn" style="display:none">
-        <h3>Welcome back, <span id="loggedInName"></span>!</h3>
-        <p id="loggedInEmail"></p>
-        <button class="btn btn-cyan" id="authLogoutMain" type="button">Logout</button>
-      </div>
-      <p class="auth-note" id="authNote" style="display:none">Login sirf Vercel wale link par kaam karta hai.</p>
-    </div>
-  </section>
-
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track" id="tickerTrack">
       <span>Web Development <i>✦</i></span><span>App Development <i>✦</i></span><span>AI-Powered Apps <i>✦</i></span><span>Clean Design <i>✦</i></span><span>Fast &amp; Responsive <i>✦</i></span><span>UI/UX Design <i>✦</i></span><span>Musayyab Hussain <i>✦</i></span>
     </div>
   </div>
 
-  <!-- SCENE 03 — WORK -->
+  <!-- SCENE 02 — WORK -->
   <section class="scene" data-theme="violet" id="work">
     <div class="wrap">
-      <p class="scene-num reveal">/ 02 — Selected Work</p>
+      <p class="scene-num reveal">/ 01 — Selected Work</p>
       <h2 class="sec-title reveal">Real work,<br /><span class="thin">built live</span></h2>
       <p class="sec-note reveal">Real projects, built and working — starting with my flagship build.</p>
       <div class="work-grid">
@@ -790,10 +665,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 04 — SERVICES -->
+  <!-- SCENE 03 — SERVICES -->
   <section class="scene" data-theme="pink" id="services">
     <div class="wrap">
-      <p class="scene-num reveal">/ 03 — What I Do</p>
+      <p class="scene-num reveal">/ 02 — What I Do</p>
       <h2 class="sec-title reveal">Three things,<br /><span class="thin">done properly</span></h2>
       <p class="sec-note reveal">Three things, done properly — design, code and launch, all in one place.</p>
       <div class="cards3">
@@ -819,10 +694,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 05 — SKILLS -->
+  <!-- SCENE 04 — SKILLS -->
   <section class="scene" data-theme="gold" id="skills">
     <div class="wrap">
-      <p class="scene-num reveal">/ 04 — Developer Skills</p>
+      <p class="scene-num reveal">/ 03 — Developer Skills</p>
       <h2 class="sec-title reveal">The stack<br /><span class="thin">behind it all</span></h2>
       <p class="sec-note reveal">The skills behind every build on this page — the real stack I work in every day.</p>
       <div class="cards3">
@@ -866,10 +741,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 06 — ABOUT -->
+  <!-- SCENE 05 — ABOUT -->
   <section class="scene" data-theme="cyan" id="about">
     <div class="wrap">
-      <p class="scene-num reveal">/ 05 — About Me</p>
+      <p class="scene-num reveal">/ 04 — About Me</p>
       <h2 class="sec-title reveal">Simple to use.<br /><span class="thin">Quick to load.</span></h2>
       <div class="about-grid">
         <div class="about-copy reveal">
@@ -887,10 +762,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 07 — EXPERIENCE -->
+  <!-- SCENE 06 — EXPERIENCE -->
   <section class="scene" data-theme="green" id="experience">
     <div class="wrap">
-      <p class="scene-num reveal">/ 06 — My Experience</p>
+      <p class="scene-num reveal">/ 05 — My Experience</p>
       <h2 class="sec-title reveal">What I have<br /><span class="thin">actually built</span></h2>
       <p class="sec-note reveal">What I have actually built and shipped so far — the real work, in my own track record.</p>
       <div class="exp-list">
@@ -918,10 +793,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 08 — PROCESS -->
+  <!-- SCENE 07 — PROCESS -->
   <section class="scene" data-theme="blue" id="process">
     <div class="wrap">
-      <p class="scene-num reveal">/ 07 — How I Work</p>
+      <p class="scene-num reveal">/ 06 — How I Work</p>
       <h2 class="sec-title reveal">Simple. Honest.<br /><span class="thin">No surprises.</span></h2>
       <p class="sec-note reveal">A simple, honest process — you always know what&rsquo;s happening with your project.</p>
       <div class="steps">
@@ -933,10 +808,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 09 — TOOLKIT -->
+  <!-- SCENE 08 — TOOLKIT -->
   <section class="scene" data-theme="violet" id="toolkit">
     <div class="wrap">
-      <p class="scene-num reveal">/ 08 — My Toolkit</p>
+      <p class="scene-num reveal">/ 07 — My Toolkit</p>
       <h2 class="sec-title reveal">Tools I<br /><span class="thin">use daily</span></h2>
       <p class="sec-note reveal">What is open on my screen every day — one editor, one home for the code, and the core web trio.</p>
       <div class="toolkit-row reveal">
@@ -953,10 +828,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 10 — TERMINAL -->
+  <!-- SCENE 09 — TERMINAL -->
   <section class="scene" data-theme="green" id="terminal">
     <div class="wrap">
-      <p class="scene-num reveal">/ 09 — The Terminal</p>
+      <p class="scene-num reveal">/ 08 — The Terminal</p>
       <h2 class="sec-title reveal">Interrogate<br /><span class="thin">the terminal</span></h2>
       <p class="sec-note reveal">Don&rsquo;t just read about the developer — interrogate his terminal. Type a command, press Enter.</p>
       <div class="glass term reveal" style="margin-top:30px">
@@ -980,10 +855,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 11 — PLAYGROUND -->
+  <!-- SCENE 10 — PLAYGROUND -->
   <section class="scene" data-theme="pink" id="playground">
     <div class="wrap">
-      <p class="scene-num reveal">/ 10 — The Playground</p>
+      <p class="scene-num reveal">/ 09 — The Playground</p>
       <h2 class="sec-title reveal">Ship bugs.<br /><span class="thin">Squash them.</span></h2>
       <p class="sec-note reveal">Every developer ships bugs. Squashing them fast is the fun part — try it yourself.</p>
       <div class="play-grid">
@@ -1042,10 +917,10 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 12 — FAQ -->
+  <!-- SCENE 11 — FAQ -->
   <section class="scene" data-theme="cyan" id="faq">
     <div class="wrap">
-      <p class="scene-num reveal">/ 11 — Common Questions</p>
+      <p class="scene-num reveal">/ 10 — Common Questions</p>
       <h2 class="sec-title reveal">Before<br /><span class="thin">you ask</span></h2>
       <p class="sec-note reveal">Quick answers before you message — anything else, just ask me directly.</p>
       <div class="faq-list">
@@ -1073,7 +948,7 @@ html.motion-off .ticker-track{animation:none}
     </div>
   </section>
 
-  <!-- SCENE 13 — CONTACT -->
+  <!-- SCENE 12 — CONTACT -->
   <section class="scene" data-theme="gold" id="contact">
     <div class="wrap">
       <div class="cta-band reveal">
@@ -1083,7 +958,7 @@ html.motion-off .ticker-track{animation:none}
         </div>
         <a class="btn btn-wa" href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20%2F%20app.">Start on WhatsApp</a>
       </div>
-      <p class="scene-num reveal">/ 12 — Contact · got a project in mind?</p>
+      <p class="scene-num reveal">/ 11 — Contact · got a project in mind?</p>
       <h2 class="sec-title reveal">Let&rsquo;s work<br /><span class="thin">together</span></h2>
       <p class="sec-note reveal">Write your message below and send it straight to my WhatsApp or email — or just tap a card to reach me directly. I reply personally.</p>
       <div class="contact-grid">
@@ -1132,7 +1007,7 @@ html.motion-off .ticker-track{animation:none}
         <a href="#work">Work</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#experience">Experience</a>
       </nav>
       <nav class="foot-nav" aria-label="Footer 2">
-        <a href="#process">Process</a><a href="#toolkit">Toolkit</a><a href="#terminal">Terminal</a><a href="#faq">FAQ</a><a href="#auth">Login</a>
+        <a href="#process">Process</a><a href="#toolkit">Toolkit</a><a href="#terminal">Terminal</a><a href="#faq">FAQ</a>
       </nav>
       <nav class="foot-nav" aria-label="Footer contact">
         <a href="https://wa.me/923217091669?text=Assalam-o-Alaikum%20Musayyab!%20I%20saw%20your%20portfolio.">WhatsApp</a>
@@ -2180,175 +2055,6 @@ html.motion-off .ticker-track{animation:none}
   document.addEventListener("visibilitychange",function(){
     if(document.hidden)showVeil();else hideVeil();
   });
-})();
-</script>
-
-<script>
-/* ---------- login / register (own Vercel server, no third party) ---------- */
-(function(){
-  var TOKEN_KEY = "maba_auth_token";
-  var box = document.getElementById("authBox");
-  var loginForm = document.getElementById("loginForm");
-  var registerForm = document.getElementById("registerForm");
-  var loginMsg = document.getElementById("loginMsg");
-  var registerMsg = document.getElementById("registerMsg");
-  var note = document.getElementById("authNote");
-  var loggedInBox = document.getElementById("authLoggedIn");
-  var loggedInName = document.getElementById("loggedInName");
-  var loggedInEmail = document.getElementById("loggedInEmail");
-  var loginBtn = document.getElementById("authLoginBtn");
-  var welcomeEl = document.getElementById("authWelcome");
-  var userNameEl = document.getElementById("authUserName");
-  var logoutBtn = document.getElementById("authLogoutBtn");
-  var logoutMain = document.getElementById("authLogoutMain");
-  var mmLogin = document.getElementById("mmLoginLink");
-  var mmLogout = document.getElementById("mmLogoutLink");
-  if (!box || !loginForm || !registerForm) return;
-
-  function setMsg(el, text, ok){
-    if (!el) return;
-    el.textContent = text || "";
-    el.classList.toggle("ok", !!ok);
-  }
-  function showNote(){ if (note) note.style.display = "block"; }
-  function getToken(){ try { return localStorage.getItem(TOKEN_KEY); } catch(e){ return null; } }
-  function setToken(t){ try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch(e){} }
-
-  function api(path, opts){
-    opts = opts || {};
-    var headers = {"Content-Type": "application/json"};
-    var token = getToken();
-    if (token) headers["Authorization"] = "Bearer " + token;
-    return fetch(path, {
-      method: opts.method || "GET",
-      headers: headers,
-      body: opts.body ? JSON.stringify(opts.body) : undefined
-    }).then(function(res){
-      return res.text().then(function(txt){
-        var data = null;
-        try { data = JSON.parse(txt); } catch(e){ data = null; }
-        if (!data) {
-          var err = new Error("bad_response");
-          err.unavailable = true;
-          throw err;
-        }
-        if (!res.ok) {
-          var e2 = new Error((data && data.message) || "Request failed");
-          e2.code = data && data.error;
-          e2.unavailable = (data && data.error === "service_unavailable");
-          throw e2;
-        }
-        return data;
-      });
-    }).catch(function(err){
-      if (err && err.name === "TypeError") {
-        var e3 = new Error("unreachable");
-        e3.unavailable = true;
-        throw e3;
-      }
-      throw err;
-    });
-  }
-
-  function setLoggedIn(user){
-    if (user) {
-      box.style.display = "none";
-      if (loggedInBox) loggedInBox.style.display = "block";
-      if (loggedInName) loggedInName.textContent = user.username;
-      if (loggedInEmail) loggedInEmail.textContent = user.email;
-      if (loginBtn) loginBtn.style.display = "none";
-      if (welcomeEl) { welcomeEl.style.display = ""; if (userNameEl) userNameEl.textContent = user.username; }
-      if (logoutBtn) logoutBtn.style.display = "";
-      if (mmLogin) mmLogin.style.display = "none";
-      if (mmLogout) mmLogout.style.display = "";
-    } else {
-      box.style.display = "";
-      if (loggedInBox) loggedInBox.style.display = "none";
-      if (loginBtn) loginBtn.style.display = "";
-      if (welcomeEl) welcomeEl.style.display = "none";
-      if (logoutBtn) logoutBtn.style.display = "none";
-      if (mmLogin) mmLogin.style.display = "";
-      if (mmLogout) mmLogout.style.display = "none";
-    }
-  }
-
-  function showPanel(which){
-    var reg = (which === "register");
-    box.classList.toggle("register-mode", reg);
-    loginForm.classList.toggle("off", reg);
-    registerForm.classList.toggle("off", !reg);
-    var awL = document.getElementById("awLogin");
-    var awR = document.getElementById("awRegister");
-    if (awL) awL.classList.toggle("off", reg);
-    if (awR) awR.classList.toggle("off", !reg);
-    setMsg(loginMsg, "");
-    setMsg(registerMsg, "");
-  }
-
-  document.getElementById("toRegister").addEventListener("click", function(){ showPanel("register"); });
-  document.getElementById("toLogin").addEventListener("click", function(){ showPanel("login"); });
-  if (loginBtn) loginBtn.addEventListener("click", function(){
-    var el = document.getElementById("auth");
-    if (el) el.scrollIntoView({behavior: "smooth"});
-  });
-
-  loginForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var btn = loginForm.querySelector(".auth-submit");
-    setMsg(loginMsg, "");
-    btn.disabled = true;
-    api("/api/auth/login", {method: "POST", body: {
-      identifier: document.getElementById("loginId").value.trim(),
-      password: document.getElementById("loginPass").value
-    }}).then(function(data){
-      if (data.token) setToken(data.token);
-      setMsg(loginMsg, "Logged in — welcome back!", true);
-      setLoggedIn(data.user);
-    }).catch(function(err){
-      if (err.unavailable) showNote();
-      setMsg(loginMsg, err.message || "Login failed. Try again.");
-    }).then(function(){ btn.disabled = false; });
-  });
-
-  registerForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var btn = registerForm.querySelector(".auth-submit");
-    setMsg(registerMsg, "");
-    btn.disabled = true;
-    api("/api/auth/signup", {method: "POST", body: {
-      username: document.getElementById("regUser").value.trim(),
-      email: document.getElementById("regEmail").value.trim(),
-      password: document.getElementById("regPass").value
-    }}).then(function(data){
-      if (data.token) setToken(data.token);
-      setMsg(registerMsg, "Account ban gaya — welcome!", true);
-      setLoggedIn(data.user);
-    }).catch(function(err){
-      if (err.unavailable) showNote();
-      setMsg(registerMsg, err.message || "Could not make the account. Try again.");
-    }).then(function(){ btn.disabled = false; });
-  });
-
-  function doLogout(){
-    var done = function(){ setToken(null); setLoggedIn(null); };
-    if (getToken()) api("/api/auth/logout", {method: "POST"}).then(done, done);
-    else done();
-  }
-  if (logoutBtn) logoutBtn.addEventListener("click", doLogout);
-  if (logoutMain) logoutMain.addEventListener("click", doLogout);
-  if (mmLogout) mmLogout.addEventListener("click", function(e){ e.preventDefault(); doLogout(); });
-
-  /* restore session on load */
-  if (getToken()) {
-    api("/api/auth/me").then(function(data){
-      if (data.user) setLoggedIn(data.user);
-      else { setToken(null); setLoggedIn(null); }
-    }).catch(function(err){
-      if (err.unavailable) showNote();
-      setToken(null);
-      setLoggedIn(null);
-    });
-  }
 })();
 </script>
 </body>
