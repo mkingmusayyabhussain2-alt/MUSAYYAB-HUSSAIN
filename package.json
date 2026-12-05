@@ -1,1 +1,0 @@
-{"dependencies":{"@vercel/kv":"^3.0.0","bcryptjs":"^3.0.0"},"description":"Musayyab Hussain portfolio — static site + own Vercel login API (no third-party auth).","name":"musayyab-hussain-portfolio","private":true,"version":"1.0.0"}
