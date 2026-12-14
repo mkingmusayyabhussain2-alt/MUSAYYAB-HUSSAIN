@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/", "destination": "https://musayyab.rf.gd/", "permanent": true },
     { "source": "/:path*", "destination": "https://musayyab.rf.gd/:path*", "permanent": true }
   ]
 }
